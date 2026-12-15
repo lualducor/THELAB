@@ -29,7 +29,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
 
 <style>
 :root {
@@ -38,7 +39,7 @@
   --fg: #fffaee;
   --fg-2: #ddd6c8;
   --fg-mute: #b8b1a1;
-  --fg-faint: #7e7a72;
+  --fg-faint: #858179;
   --line-faint: rgba(255, 250, 238, 0.18);
   --accent: #00FF41;
   --accent-rgb: 0, 255, 65;
@@ -461,7 +462,7 @@ a { color: inherit; text-decoration: none; }
   "inLanguage": "en"
 }</script>
 <script defer data-domain="lucholabs.dev" src="https://plausible.io/js/script.js"></script>
-<script>window.LAB_WORDS = ["automation","n8n","FastAPI","Python","Linux","PostgreSQL","SQLAlchemy","webhooks","REST APIs","Postman","Make.com","SQLite","React","TypeScript","Vite","Node.js","Mozilla DeepSpeech","NGINX","Groq","Claude","OpenAI","Gemini","Ollama","local models","vector databases","LoRaWAN","GIS systems","IoT sensors","PostGIS","Leaflet","LLMs as runtime","AI as infrastructure","agent orchestration","multi-agent systems","shared memory","model routing","prompt injection","tool use","structured outputs","function calling","workflow primitives","inference reliability","AI workflows","agent guardrails","context engineering","shared farm context","operational memory","brain routers","specialized agents","agricultural intelligence","personal finance","Colombian banks","bank statement exports","rule-based categorization","programmable ledgers","local-first data","query DSLs","email phishing","third-age UX","plain-language warnings","accessibility-first design","open security tools","family-installable inboxes","modular runtimes","soil reasoning","weather agents","hydroponic planning","livestock optimization","compost coordination","irrigation management","financial forecasting","crop analysis","farm telemetry","open agricultural standards","utility outages","WhatsApp-first systems","community validation","infrastructure intelligence","urban disruption","live captioning","speech recognition","accessibility for the hearing-impaired","classroom inclusion","zero-licensing tooling","open-source impact","systems thinking","cross-domain work","the seams between APIs","where workflows leak","observability","reliability over impressiveness","technological sovereignty","inspectability","local deployment","open source","distributed research","democratized intelligence","augmenting decisions","composable infrastructure","modular by default","composable by design","inspectable agents","portable runtimes","retrieval as a primitive","structured imports","the boring 90%","ambient automation","self-hostable AI","low-connectivity regions","open by default","the lab","/archive/dead","/lab/now","postmortems","shipped quietly","iteration","ambient experiments","retros","builder labs","the willingness to write the postmortem","phosphor green","matrix rain","terminals","monospace","the console","ASCII","cyberpunk HUDs","polybar","Linux Mint","neon green","Bogotá","Colombia","LATAM","remote-async","C1 English","cybersecurity","prompt-injection defense","agent threats","the golden era of AI","emerging cybersecurity","network security","infrastructure security","regional realities","microregions","cooperatives","shipping > announcing","the postmortem file","README-driven design","saying no to scope","the willingness to delete"];</script>
+<script>window.LAB_WORDS = ["automation","n8n","Python","Linux","PostgreSQL","webhooks","REST APIs","Postman","SQLite","React","TypeScript","Vite","Node.js","Mozilla DeepSpeech","NGINX","Groq","Claude","OpenAI","Gemini","Ollama","local models","vector databases","LoRaWAN","GIS systems","IoT sensors","PostGIS","Leaflet","LLMs as runtime","AI as infrastructure","agent orchestration","multi-agent systems","shared memory","model routing","prompt injection","tool use","structured outputs","function calling","workflow primitives","inference reliability","AI workflows","agent guardrails","context engineering","shared farm context","operational memory","brain routers","specialized agents","agricultural intelligence","local-first data","accessibility-first design","modular runtimes","soil reasoning","weather agents","hydroponic planning","livestock optimization","compost coordination","irrigation management","financial forecasting","crop analysis","farm telemetry","open agricultural standards","utility outages","WhatsApp-first systems","community validation","infrastructure intelligence","urban disruption","live captioning","speech recognition","accessibility for the hearing-impaired","classroom inclusion","zero-licensing tooling","open-source impact","systems thinking","cross-domain work","the seams between APIs","where workflows leak","observability","reliability over impressiveness","technological sovereignty","inspectability","local deployment","open source","distributed research","democratized intelligence","augmenting decisions","composable infrastructure","modular by default","composable by design","inspectable agents","portable runtimes","retrieval as a primitive","structured imports","the boring 90%","ambient automation","self-hostable AI","low-connectivity regions","open by default","the lab","/archive/dead","/lab/now","postmortems","shipped quietly","iteration","ambient experiments","retros","builder labs","the willingness to write the postmortem","phosphor green","matrix rain","terminals","monospace","the console","ASCII","cyberpunk HUDs","polybar","Linux Mint","neon green","Bogotá","Colombia","LATAM","remote-async","C1 English","cybersecurity","agent threats","the golden era of AI","emerging cybersecurity","network security","infrastructure security","regional realities","microregions","cooperatives","shipping > announcing","the postmortem file","README-driven design","saying no to scope","the willingness to delete","Claude Code","Codex","job search","employer career pages","one filtered list a day","WhatsApp assistants","hand testing","release gates","verify what agents build"];</script>
 </head>
 <body>
 
@@ -471,7 +472,7 @@ a { color: inherit; text-decoration: none; }
 
 <header class="chrome chrome--top" role="banner">
   <a class="crumb-wrap crumb-link" href="https://lucholabs.dev/lab" aria-label="Back to THELAB index">
-    <span class="dot"></span><span>&amp;larr; Back to /lab</span>
+    <span class="dot"></span><span>← Back to /lab</span>
   </a>
   <span class="chrome-links">
         <a class="locale-toggle cv-link" href="https://lucholabs.dev/es/lab/archive" aria-label="Cambiar a Español">ES</a>
@@ -488,11 +489,53 @@ a { color: inherit; text-decoration: none; }
         <h1 class="page-title" id="archive-title">Archive.</h1>
         <span class="status-badge">killed</span>
       </div>
-      <p class="subtitle">Postmortems for haycorte and klipper-copilot, kept visible because the structural reason a product dies matters as much as the prototype.</p>
+      <p class="subtitle">Postmortems for Mirai, Boveda, haycorte and klipper-copilot, plus one design I never built, kept visible because the structural reason a product dies matters as much as the product.</p>
     </section>
 
     <section class="content-grid">
       <div class="archive-list" aria-label="Archived project entries">
+                <article class="archive-entry" id="mirai" aria-labelledby="mirai-title">
+          <div class="entry-head">
+            <span class="status-badge">stopped before launch</span>
+            <p class="eyebrow">mirai</p>
+          </div>
+          <h2 class="entry-title" id="mirai-title">Mirai Super Intelligence</h2>
+          <p class="entry-subtitle">Pre-launch AI startup</p>
+                    <p class="entry-quote">I built the process first and looked for the customer second.</p>
+                    <p class="entry-copy">Mirai Super Intelligence was a pre-launch AI startup. I was co-founder and CTO from August to December 2026. We stopped before launch when the money ran out; we had no outside users. What I got wrong, on my side: I built release gates, audits and decision records for a product that nobody outside the team had used. I kept improving it instead of putting it in front of a stranger. I asked AI auditors whether it was safe to ship, and never asked a person whether they needed it.</p>
+                              <ul class="signals">
+                        <li>No outside users</li>
+                        <li>Process before customers</li>
+                        <li>Polish instead of release</li>
+                        <li>AI auditors instead of people</li>
+                      </ul>
+                              <p class="entry-note">stopped before launch. what I kept is the method: direct AI agents, verify their work, release with discipline. now the user comes first.</p>
+                  </article>
+                <article class="archive-entry" id="boveda" aria-labelledby="boveda-title">
+          <div class="entry-head">
+            <span class="status-badge">killed</span>
+            <p class="eyebrow">boveda</p>
+          </div>
+          <h2 class="entry-title" id="boveda-title">Boveda</h2>
+          <p class="entry-subtitle">Local-first finance over Colombian bank exports</p>
+                    <p class="entry-quote">Software is not a moat anymore. Anyone can build this.</p>
+                    <p class="entry-copy">Boveda was a local-first finance tool over Colombian bank exports. I decommissioned it for two reasons. First, software alone is no longer a moat: with AI agents anyone can build a statement parser and a dashboard. Second, privacy: bank statements are among the most private data a person has, and mixing them with LLM models raises concerns I would rather not take on.</p>
+                              <ul class="signals">
+                        <li>No moat</li>
+                        <li>Privacy of bank data</li>
+                        <li>LLMs near financial data</li>
+                      </ul>
+                              <p class="entry-note">decommissioned. cameIAndo took its place.</p>
+                  </article>
+                <article class="archive-entry" id="anti-phishing-shield" aria-labelledby="anti-phishing-shield-title">
+          <div class="entry-head">
+            <span class="status-badge">design only</span>
+            <p class="eyebrow">anti-phishing-shield</p>
+          </div>
+          <h2 class="entry-title" id="anti-phishing-shield-title">Anti-Phishing Shield</h2>
+          <p class="entry-subtitle">Phishing protection designed for elderly users</p>
+                    <p class="entry-copy">Phishing protection designed for elderly users. It stayed a design; I never built it.</p>
+                                      </article>
                 <article class="archive-entry" id="haycorte" aria-labelledby="haycorte-title">
           <div class="entry-head">
             <span class="status-badge">killed</span>
@@ -502,8 +545,8 @@ a { color: inherit; text-decoration: none; }
           <p class="entry-subtitle">Urban disruption intelligence for Bogotá utility outages.</p>
                     <p class="entry-quote">Real communication problem; the gap is real. The business shape isn&#39;t.</p>
                     <p class="entry-copy">WhatsApp-first infrastructure intelligence for utility outages (water/electricity/gas) in Bogotá. Real communication problem; the gap is real. The distribution problem killed it: getting users to install a WhatsApp bot before they need it — not after their water cuts out — requires sustained marketing that wasn&#39;t justified by the project&#39;s scope. Archived as a validated insight, not a failure of execution.</p>
-          <p class="entry-copy">Haycorte was a WhatsApp-first service that surfaced real-time water, electricity, and gas outage data for Bogotá neighborhoods by scraping public utility schedules. Built to solve a real communication gap. Killed at the distribution wall: people only wanted the bot after their water cut out, and reaching them before that moment needed marketing spend the project couldn&#39;t justify. The scraper worked; the business didn&#39;t.</p>
-                    <ul class="signals">
+                    <p class="entry-copy">Haycorte was a WhatsApp-first service that surfaced real-time water, electricity, and gas outage data for Bogotá neighborhoods by scraping public utility schedules. Built to solve a real communication gap. Killed at the distribution wall: people only wanted the bot after their water cut out, and reaching them before that moment needed marketing spend the project couldn&#39;t justify. The scraper worked; the business didn&#39;t.</p>
+                              <ul class="signals">
                         <li>Infrastructure dependence</li>
                         <li>Business-structure mismatch</li>
                         <li>Episodic engagement</li>
@@ -520,8 +563,8 @@ a { color: inherit; text-decoration: none; }
           <p class="entry-subtitle">3D-printing AI copilot for Klipper firmware.</p>
                     <p class="entry-quote">Optimizing 3D prints is a small enough niche that maintaining the copilot costs more than the printers it helps.</p>
                     <p class="entry-copy">AI-assisted optimization layer for 3D printing workflows on Klipper-based machines. Killed after discovering that advanced Klipper users had already built strong manual tuning workflows and actively resisted handing them off. The niche was real but the audience&#39;s relationship with that niche made automation feel like a loss of control, not a gain. Archived as a lesson in audience-problem fit.</p>
-          <p class="entry-copy">Klipper Copilot was an AI-assisted optimization layer for 3D printing workflows on Klipper-based printers, automating calibration suggestions and slicer parameter tuning. Killed after discovering that the target user population — advanced 3D printing enthusiasts — had already developed strong manual workflows and actively resisted automation of the tuning process. It turned out the fiddling was the hobby — automating it removed the part they enjoyed.</p>
-                    <ul class="signals">
+                    <p class="entry-copy">Klipper Copilot was an AI-assisted optimization layer for 3D printing workflows on Klipper-based printers, automating calibration suggestions and slicer parameter tuning. Killed after discovering that the target user population — advanced 3D printing enthusiasts — had already developed strong manual workflows and actively resisted automation of the tuning process. It turned out the fiddling was the hobby — automating it removed the part they enjoyed.</p>
+                              <ul class="signals">
                         <li>Niche audience</li>
                         <li>Maintenance overhead</li>
                         <li>Hardware fragmentation</li>

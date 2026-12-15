@@ -17,6 +17,7 @@ const INDEX_TEMPLATE_PATH = resolve(__dirname, 'index.template.html');
 const PROJECT_TEMPLATE_PATH = resolve(__dirname, 'project.template.html');
 const ARCHIVE_TEMPLATE_PATH = resolve(__dirname, 'archive.template.html');
 const PROJECT_PAGES = [
+  { slug: 'cameiando', projectId: 'cmd' },
   { slug: 'boveda', projectId: 'bvd' },
   { slug: 'anti-phishing-shield', projectId: 'phs' },
   { slug: 'superfarm', projectId: 'sfm' },
@@ -124,6 +125,7 @@ function getStatusKey(status) {
   if (normalizedStatus.includes('progress')) return 'progress';
   if (normalizedStatus.includes('prototype')) return 'prototype';
   if (normalizedStatus.includes('research')) return 'research';
+  if (normalizedStatus.includes('design') || normalizedStatus.includes('paused')) return 'research';
   if (normalizedStatus.includes('killed')) return 'killed';
 
   return 'progress';
