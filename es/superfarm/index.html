@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SUPERFARM — proyecto de lucholabs.dev/lab</title>
-<meta name="description" content="Un runtime open source y harness de orquestación para agentes de IA agrícolas construido alrededor de memoria compartida de finca, ruteo de modelos conectable, telemetría y agentes especialistas modulares.">
+<meta name="description" content="Un contexto compartido sobre el que razonan agentes agrícolas. Una idea, todavía sin probar con agricultores. Sin código.">
 <meta name="theme-color" content="#191919">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="SUPERFARM — proyecto de lucholabs.dev/lab">
-<meta property="og:description" content="Un runtime open source y harness de orquestación para agentes de IA agrícolas construido alrededor de memoria compartida de finca, ruteo de modelos conectable, telemetría y agentes especialistas modulares.">
+<meta property="og:description" content="Un contexto compartido sobre el que razonan agentes agrícolas. Una idea, todavía sin probar con agricultores. Sin código.">
 <meta property="og:url" content="https://lucholabs.dev/es/lab/superfarm">
 <meta property="og:image" content="https://lucholabs.dev/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SUPERFARM — proyecto de lucholabs.dev/lab">
-<meta name="twitter:description" content="Un runtime open source y harness de orquestación para agentes de IA agrícolas construido alrededor de memoria compartida de finca, ruteo de modelos conectable, telemetría y agentes especialistas modulares.">
+<meta name="twitter:description" content="Un contexto compartido sobre el que razonan agentes agrícolas. Una idea, todavía sin probar con agricultores. Sin código.">
 <meta name="twitter:image" content="https://lucholabs.dev/og-image.jpg">
 
 <link rel="canonical" href="https://lucholabs.dev/es/lab/superfarm">
@@ -29,7 +29,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
 
 <style>
 :root {
@@ -38,7 +39,7 @@
   --fg: #fffaee;
   --fg-2: #ddd6c8;
   --fg-mute: #b8b1a1;
-  --fg-faint: #7e7a72;
+  --fg-faint: #858179;
   --line: #fffaee;
   --line-faint: rgba(255, 250, 238, 0.18);
   --accent: #00FF41;
@@ -575,14 +576,14 @@ html.reveal-fallback [data-reveal].is-visible {
   "@id": "https://lucholabs.dev/es/lab/superfarm",
   "url": "https://lucholabs.dev/es/lab/superfarm",
   "name": "SUPERFARM — THELAB",
-  "description": "Un runtime open source y harness de orquestación para agentes de IA agrícolas construido alrededor de memoria compartida de finca, ruteo de modelos conectable, telemetría y agentes especialistas modulares.",
+  "description": "Un contexto compartido sobre el que razonan agentes agrícolas. Una idea, todavía sin probar con agricultores. Sin código.",
   "isPartOf": {
     "@id": "https://lucholabs.dev/es/lab"
   },
   "about": {
     "@type": "SoftwareApplication",
     "name": "SUPERFARM",
-    "description": "Un runtime open source y harness de orquestación para agentes de IA agrícolas construido alrededor de memoria compartida de finca, ruteo de modelos conectable, telemetría y agentes especialistas modulares."
+    "description": "Un contexto compartido sobre el que razonan agentes agrícolas. Una idea, todavía sin probar con agricultores. Sin código."
   },
   "inLanguage": "es"
 }</script>
@@ -612,16 +613,11 @@ html.reveal-fallback [data-reveal].is-visible {
       <p class="eyebrow">SFM · Proyecto</p>
       <div class="hero-head">
         <h1 class="project-name" id="project-title">SUPERFARM</h1>
-        <span class="status-badge" data-status="research">Investigación</span>
+        <span class="status-badge" data-status="research">Nota de investigación</span>
       </div>
-      <p class="subtitle">Infraestructura abierta de inteligencia agrícola</p>
+      <p class="subtitle">Un contexto compartido sobre el que razonan agentes agrícolas</p>
       <div class="stack-row" aria-label="Stack del proyecto">
-                <span class="stack-pill">Python</span>
                 <span class="stack-pill">Multi-Agent Systems</span>
-                <span class="stack-pill">GIS</span>
-                <span class="stack-pill">IoT</span>
-                <span class="stack-pill">LLMs</span>
-                <span class="stack-pill">Open Source</span>
               </div>
     </section>
 
@@ -631,8 +627,7 @@ html.reveal-fallback [data-reveal].is-visible {
     <section class="content-grid">
       <article class="story" aria-labelledby="context-title">
         <h2 id="context-title">Contexto</h2>
-                <p>La agricultura produce más datos que casi cualquier otro sector y usa bien casi ninguno de ellos. SUPERFARM es un intento de cerrar esa proporción para agricultores que no tienen presupuestos enterprise. La intuición central es la memoria compartida de la finca — una capa de contexto estructurado que los agentes de IA leen y escriben, para que los agentes especializados se coordinen en vez de operar en silos. Un agente de sensor de suelo, un agente de detección de plagas y un agente de patrones climáticos escriben todos sobre el mismo contexto. Un agente de planificación lee todo eso y razona a través de dominios. La capa de orquestación maneja el ruteo de modelos (cambia el LLM subyacente sin recablear tus agentes), telemetría (auditar qué decidió el sistema y por qué) y aislamiento de módulos (un agente roto no tumba la finca). El usuario objetivo es un agricultor mediano en LATAM con conectividad razonable y presupuesto limitado — no un enterprise con un equipo dedicado de data science. El proyecto pregunta cómo se ve la infraestructura-como-inteligencia-agrícola cuando se construye desde cero para ese usuario.</p>
-                <p>SUPERFARM es un runtime open source y una capa de orquestación para agentes de IA agrícolas. La agricultura de precisión moderna genera datos constantes de sensores — humedad del suelo, salud de cultivos, clima, telemetría de equipos — pero la mayoría de herramientas de IA tratan cada flujo en aislamiento. SUPERFARM los conecta mediante memoria compartida de finca: una capa de contexto estructurado que los agentes especialistas leen y escriben, habilitando razonamiento entre dominios entre un agente de humedad del suelo y un agente de enfermedades de cultivos. La arquitectura soporta ruteo de modelos conectable (cambia proveedores de LLM sin recablear agentes), telemetría persistente para auditabilidad y agentes especialistas modulares que se extienden sin tocar el runtime core. Diseñada para fincas pequeñas y medianas en LATAM que no pueden costear plataformas enterprise de agricultura de precisión pero sí pueden correr tooling open source sobre hardware asequible. Construida con Python, diseñada para despliegue en el borde. Estado actual: fase de investigación y arquitectura; capa central de orquestación en desarrollo.</p>
+                <p>Un contexto compartido sobre el que razonan agentes agrícolas. Una idea, todavía sin probar con agricultores. Sin código.</p>
               </article>
 
       <aside class="rail">
@@ -645,8 +640,8 @@ html.reveal-fallback [data-reveal].is-visible {
         
         <section class="panel" aria-labelledby="status-title">
           <h2 id="status-title">Estado</h2>
-          <p class="panel-copy">Investigación</p>
-          <p class="panel-copy faint">Un runtime open source y harness de orquestación para agentes de IA agrícolas construido alrededor de memoria compartida de finca, ruteo de modelos conectable, telemetría y agentes especialistas modulares.</p>
+          <p class="panel-copy">Nota de investigación</p>
+          <p class="panel-copy faint">Un contexto compartido sobre el que razonan agentes agrícolas. Una idea, todavía sin probar con agricultores. Sin código.</p>
         </section>
       </aside>
     </section>
@@ -655,7 +650,7 @@ html.reveal-fallback [data-reveal].is-visible {
 
 <footer class="chrome chrome--bot" role="contentinfo">
   <div class="stamp">
-    <span id="stamp-current">SFM</span><span class="stamp-sep">/</span><span>Investigación</span><span class="stamp-sep">—</span><span>SUPERFARM</span>
+    <span id="stamp-current">SFM</span><span class="stamp-sep">/</span><span>Nota de investigación</span><span class="stamp-sep">—</span><span>SUPERFARM</span>
   </div>
   <div class="footer-links">
     <a href="https://lucholabs.dev/es/lab">Volver a /lab</a>

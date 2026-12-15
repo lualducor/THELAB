@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SUPERFARM — lucholabs.dev/lab</title>
-<meta name="description" content="An open-source runtime and orchestration harness for agricultural AI agents built around shared farm memory, pluggable model routing, telemetry, and modular specialist agents.">
+<meta name="description" content="A shared context that farm agents reason over. An idea, not yet tested with farmers. No code.">
 <meta name="theme-color" content="#191919">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="SUPERFARM — lucholabs.dev/lab">
-<meta property="og:description" content="An open-source runtime and orchestration harness for agricultural AI agents built around shared farm memory, pluggable model routing, telemetry, and modular specialist agents.">
+<meta property="og:description" content="A shared context that farm agents reason over. An idea, not yet tested with farmers. No code.">
 <meta property="og:url" content="https://lucholabs.dev/lab/superfarm">
 <meta property="og:image" content="https://lucholabs.dev/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SUPERFARM — lucholabs.dev/lab">
-<meta name="twitter:description" content="An open-source runtime and orchestration harness for agricultural AI agents built around shared farm memory, pluggable model routing, telemetry, and modular specialist agents.">
+<meta name="twitter:description" content="A shared context that farm agents reason over. An idea, not yet tested with farmers. No code.">
 <meta name="twitter:image" content="https://lucholabs.dev/og-image.jpg">
 
 <link rel="canonical" href="https://lucholabs.dev/lab/superfarm">
@@ -29,7 +29,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
 
 <style>
 :root {
@@ -38,7 +39,7 @@
   --fg: #fffaee;
   --fg-2: #ddd6c8;
   --fg-mute: #b8b1a1;
-  --fg-faint: #7e7a72;
+  --fg-faint: #858179;
   --line: #fffaee;
   --line-faint: rgba(255, 250, 238, 0.18);
   --accent: #00FF41;
@@ -575,14 +576,14 @@ html.reveal-fallback [data-reveal].is-visible {
   "@id": "https://lucholabs.dev/lab/superfarm",
   "url": "https://lucholabs.dev/lab/superfarm",
   "name": "SUPERFARM — THELAB",
-  "description": "An open-source runtime and orchestration harness for agricultural AI agents built around shared farm memory, pluggable model routing, telemetry, and modular specialist agents.",
+  "description": "A shared context that farm agents reason over. An idea, not yet tested with farmers. No code.",
   "isPartOf": {
     "@id": "https://lucholabs.dev/lab"
   },
   "about": {
     "@type": "SoftwareApplication",
     "name": "SUPERFARM",
-    "description": "An open-source runtime and orchestration harness for agricultural AI agents built around shared farm memory, pluggable model routing, telemetry, and modular specialist agents."
+    "description": "A shared context that farm agents reason over. An idea, not yet tested with farmers. No code."
   },
   "inLanguage": "en"
 }</script>
@@ -612,16 +613,11 @@ html.reveal-fallback [data-reveal].is-visible {
       <p class="eyebrow">SFM · Project</p>
       <div class="hero-head">
         <h1 class="project-name" id="project-title">SUPERFARM</h1>
-        <span class="status-badge" data-status="research">Research</span>
+        <span class="status-badge" data-status="research">Research note</span>
       </div>
-      <p class="subtitle">Open agricultural intelligence infrastructure</p>
+      <p class="subtitle">A shared context that farm agents reason over</p>
       <div class="stack-row" aria-label="Project stack">
-                <span class="stack-pill">Python</span>
                 <span class="stack-pill">Multi-Agent Systems</span>
-                <span class="stack-pill">GIS</span>
-                <span class="stack-pill">IoT</span>
-                <span class="stack-pill">LLMs</span>
-                <span class="stack-pill">Open Source</span>
               </div>
     </section>
 
@@ -631,8 +627,7 @@ html.reveal-fallback [data-reveal].is-visible {
     <section class="content-grid">
       <article class="story" aria-labelledby="context-title">
         <h2 id="context-title">Context</h2>
-                <p>Agriculture produces more data than almost any other sector and uses almost none of it well. SUPERFARM is an attempt to close that ratio for farmers who don&#39;t have enterprise budgets. The core insight is shared farm memory — a structured context layer that AI agents read and write, so specialist agents coordinate rather than operate in silos. A soil sensor agent, a pest detection agent, and a weather pattern agent all write to the same context. A planning agent reads all of it and reasons across domains. The orchestration layer handles model routing (swap the underlying LLM without rewiring your agents), telemetry (audit what the system decided and why), and module isolation (a broken agent doesn&#39;t take down the farm). The target user is a medium-scale farmer in LATAM with reasonable connectivity and a limited budget — not an enterprise with a dedicated data science team. The project asks what infrastructure-as-agricultural-intelligence looks like when built from the ground up for that user.</p>
-                <p>SUPERFARM is an open-source runtime and orchestration layer for agricultural AI agents. Modern precision agriculture generates constant sensor data — soil moisture, crop health, weather, equipment telemetry — but most AI tools treat each stream in isolation. SUPERFARM connects them through shared farm memory: a structured context layer that specialist agents read and write, enabling cross-domain reasoning between a soil moisture agent and a crop disease agent. The architecture supports pluggable model routing (swap LLM providers without rewiring agents), persistent telemetry for auditability, and modular specialist agents that extend without touching the core runtime. Designed for small and medium farms in LATAM that can&#39;t afford enterprise precision agriculture platforms but can run open-source tooling on affordable hardware. Built with Python, designed for edge deployment. Current status: research and architecture phase, core orchestration layer under development.</p>
+                <p>A shared context that farm agents reason over. An idea, not yet tested with farmers. No code.</p>
               </article>
 
       <aside class="rail">
@@ -645,8 +640,8 @@ html.reveal-fallback [data-reveal].is-visible {
         
         <section class="panel" aria-labelledby="status-title">
           <h2 id="status-title">Status</h2>
-          <p class="panel-copy">Research</p>
-          <p class="panel-copy faint">An open-source runtime and orchestration harness for agricultural AI agents built around shared farm memory, pluggable model routing, telemetry, and modular specialist agents.</p>
+          <p class="panel-copy">Research note</p>
+          <p class="panel-copy faint">A shared context that farm agents reason over. An idea, not yet tested with farmers. No code.</p>
         </section>
       </aside>
     </section>
@@ -655,7 +650,7 @@ html.reveal-fallback [data-reveal].is-visible {
 
 <footer class="chrome chrome--bot" role="contentinfo">
   <div class="stamp">
-    <span id="stamp-current">SFM</span><span class="stamp-sep">/</span><span>Research</span><span class="stamp-sep">—</span><span>SUPERFARM</span>
+    <span id="stamp-current">SFM</span><span class="stamp-sep">/</span><span>Research note</span><span class="stamp-sep">—</span><span>SUPERFARM</span>
   </div>
   <div class="footer-links">
     <a href="https://lucholabs.dev/lab">Back to /lab</a>

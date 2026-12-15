@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Boveda — lucholabs.dev/lab</title>
-<meta name="description" content="A local-first fintech experiment exploring structured financial data, rule-based automation, and programmable workflows built on top of Colombian bank statement exports.">
+<meta name="description" content="Local-first finance over Colombian bank exports. Killed: software alone is no longer a moat, and bank data is too private to mix with LLMs.">
 <meta name="theme-color" content="#191919">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Boveda — lucholabs.dev/lab">
-<meta property="og:description" content="A local-first fintech experiment exploring structured financial data, rule-based automation, and programmable workflows built on top of Colombian bank statement exports.">
+<meta property="og:description" content="Local-first finance over Colombian bank exports. Killed: software alone is no longer a moat, and bank data is too private to mix with LLMs.">
 <meta property="og:url" content="https://lucholabs.dev/lab/boveda">
 <meta property="og:image" content="https://lucholabs.dev/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Boveda — lucholabs.dev/lab">
-<meta name="twitter:description" content="A local-first fintech experiment exploring structured financial data, rule-based automation, and programmable workflows built on top of Colombian bank statement exports.">
+<meta name="twitter:description" content="Local-first finance over Colombian bank exports. Killed: software alone is no longer a moat, and bank data is too private to mix with LLMs.">
 <meta name="twitter:image" content="https://lucholabs.dev/og-image.jpg">
 
 <link rel="canonical" href="https://lucholabs.dev/lab/boveda">
@@ -29,7 +29,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
 
 <style>
 :root {
@@ -38,7 +39,7 @@
   --fg: #fffaee;
   --fg-2: #ddd6c8;
   --fg-mute: #b8b1a1;
-  --fg-faint: #7e7a72;
+  --fg-faint: #858179;
   --line: #fffaee;
   --line-faint: rgba(255, 250, 238, 0.18);
   --accent: #00FF41;
@@ -575,14 +576,14 @@ html.reveal-fallback [data-reveal].is-visible {
   "@id": "https://lucholabs.dev/lab/boveda",
   "url": "https://lucholabs.dev/lab/boveda",
   "name": "Boveda — THELAB",
-  "description": "A local-first fintech experiment exploring structured financial data, rule-based automation, and programmable workflows built on top of Colombian bank statement exports.",
+  "description": "Local-first finance over Colombian bank exports. Killed: software alone is no longer a moat, and bank data is too private to mix with LLMs.",
   "isPartOf": {
     "@id": "https://lucholabs.dev/lab"
   },
   "about": {
     "@type": "SoftwareApplication",
     "name": "Boveda",
-    "description": "A local-first fintech experiment exploring structured financial data, rule-based automation, and programmable workflows built on top of Colombian bank statement exports."
+    "description": "Local-first finance over Colombian bank exports. Killed: software alone is no longer a moat, and bank data is too private to mix with LLMs."
   },
   "inLanguage": "en"
 }</script>
@@ -612,26 +613,31 @@ html.reveal-fallback [data-reveal].is-visible {
       <p class="eyebrow">BVD · Project</p>
       <div class="hero-head">
         <h1 class="project-name" id="project-title">Boveda</h1>
-        <span class="status-badge" data-status="progress">In Progress</span>
+        <span class="status-badge" data-status="killed">Killed</span>
       </div>
-      <p class="subtitle">Personal finance dashboard for Colombian bank accounts</p>
+      <p class="subtitle">Local-first finance over Colombian bank exports</p>
       <div class="stack-row" aria-label="Project stack">
-                <span class="stack-pill">Python</span>
-                <span class="stack-pill">FastAPI</span>
-                <span class="stack-pill">SQLite</span>
-                <span class="stack-pill">SQLAlchemy</span>
-                <span class="stack-pill">React</span>
+                <span class="stack-pill">Local-first</span>
               </div>
     </section>
 
+        <hr class="section-rule" style="border: none; border-top: 1px solid rgba(255,250,238,0.06); margin: 32px 0;">
+    <blockquote class="lab-quote" data-reveal>
+      <p>Software is not a moat anymore. Anyone can build this.</p>
+      <cite>— Boveda · THELAB</cite>
+    </blockquote>
     
     
+        <hr class="section-rule" style="border: none; border-top: 1px solid rgba(255,250,238,0.06); margin: 32px 0;">
+    <div class="lab-vision" data-reveal>
+      <span class="lab-vision-label">VISION</span>
+      <p><span class="lab-vision-marker">// </span>decommissioned. cameIAndo took its place.</p>
+    </div>
     
     <section class="content-grid">
       <article class="story" aria-labelledby="context-title">
         <h2 id="context-title">Context</h2>
-                <p>Boveda started as a personal frustration: I wanted to track my finances but every tool required trusting a third party with my bank credentials or uploading statements to a cloud dashboard. The solution was to keep the data where it belongs — on the device. The core is a set of bank-specific statement parsers (Bancolombia, Nequi, Daviplata) that handle the quirks of each bank&#39;s export format: implicit credit/debit signs, inconsistent column names, encoding edge cases. Parsed transactions land in a local SQLite database served through a FastAPI REST API. The architecture is intentionally boring: Python 3.12, SQLAlchemy, Alembic, pytest. No AI, no cloud, no magic. The project is also a forcing function for understanding a real structural gap in Colombian fintech: banks don&#39;t expose APIs, which means users either share credentials or stay unaware of their spending. Local-first isn&#39;t a preference here — it&#39;s the only architecture that doesn&#39;t compromise user privacy.</p>
-                <p>Boveda is a local-first personal finance dashboard built for Colombian bank accounts. Colombian banks don&#39;t expose transaction APIs, so every existing budgeting tool requires cloud access or credential sharing. Boveda takes a different approach: it parses statement exports (PDF, XLSX, CSV) from Bancolombia, Nequi, and Daviplata, extracts structured transaction data using rule-based parsers per bank, and stores everything locally in SQLite with zero cloud sync. The backend runs on Python 3.12, FastAPI, and SQLAlchemy with Alembic migrations. Each bank has its own parser module handling format inconsistencies, implicit sign inference, and category tagging without machine learning. The API serves structured financial data to a React frontend in progress. Full pytest coverage across parser and API layers. Local-first by design: no credential exposure, no third-party data access, no subscription required to understand your own finances.</p>
+                <p>Boveda was a local-first finance tool over Colombian bank exports. I decommissioned it for two reasons. First, software alone is no longer a moat: with AI agents anyone can build a statement parser and a dashboard. Second, privacy: bank statements are among the most private data a person has, and mixing them with LLM models raises concerns I would rather not take on.</p>
               </article>
 
       <aside class="rail">
@@ -644,8 +650,8 @@ html.reveal-fallback [data-reveal].is-visible {
         
         <section class="panel" aria-labelledby="status-title">
           <h2 id="status-title">Status</h2>
-          <p class="panel-copy">In Progress</p>
-          <p class="panel-copy faint">A local-first fintech experiment exploring structured financial data, rule-based automation, and programmable workflows built on top of Colombian bank statement exports.</p>
+          <p class="panel-copy">Killed</p>
+          <p class="panel-copy faint">Local-first finance over Colombian bank exports. Killed: software alone is no longer a moat, and bank data is too private to mix with LLMs.</p>
         </section>
       </aside>
     </section>
@@ -654,7 +660,7 @@ html.reveal-fallback [data-reveal].is-visible {
 
 <footer class="chrome chrome--bot" role="contentinfo">
   <div class="stamp">
-    <span id="stamp-current">BVD</span><span class="stamp-sep">/</span><span>In Progress</span><span class="stamp-sep">—</span><span>Boveda</span>
+    <span id="stamp-current">BVD</span><span class="stamp-sep">/</span><span>Killed</span><span class="stamp-sep">—</span><span>Boveda</span>
   </div>
   <div class="footer-links">
     <a href="https://lucholabs.dev/lab">Back to /lab</a>
