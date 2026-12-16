@@ -108,7 +108,7 @@ a { color: inherit; text-decoration: none; }
   display: block;
   width: 100%;
   height: 100%;
-  opacity: 0.10;
+  opacity: 0.05;
   mix-blend-mode: lighten;
 }
 .bg-halftone {
@@ -118,7 +118,7 @@ a { color: inherit; text-decoration: none; }
   opacity: 0.45;
 }
 .bg-grain {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNjAnIGhlaWdodD0nMTYwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9JzAuOScgbnVtT2N0YXZlcz0nMicgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0nMCAwIDAgMCAxICAwIDAgMCAwIDEgIDAgMCAwIDAgMSAgMCAwIDAgMC4wOCAwJy8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSd1cmwoI24pJy8+PC9zdmc+");
   opacity: 0.45;
   mix-blend-mode: overlay;
 }
@@ -167,7 +167,6 @@ a { color: inherit; text-decoration: none; }
 .crumb-wrap #crumb {
   color: var(--accent);
   font-weight: 500;
-  text-transform: capitalize;
 }
 
 .chrome-links {
@@ -192,7 +191,6 @@ a { color: inherit; text-decoration: none; }
   color: var(--accent);
   border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.05);
-  outline: none;
 }
 
 .locale-toggle {
@@ -231,7 +229,6 @@ a { color: inherit; text-decoration: none; }
   border-color: var(--accent);
   color: var(--accent);
   background: rgba(var(--accent-rgb), 0.06);
-  outline: none;
 }
 .pager .pbtn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
 .pager .pbtn[disabled] { opacity: 0.3; cursor: default; }
@@ -282,11 +279,7 @@ section:not(#hero)::before {
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity var(--t-med), transform var(--t-med);
 }
-section.in-view .section-inner { opacity: 1; transform: none; }
 
 /* -------- Section super-label + title (deck pattern) -------- */
 .super {
@@ -387,10 +380,6 @@ section.in-view .section-inner { opacity: 1; transform: none; }
 .tw-pending #hero .typer-line,
 .tw-pending #hero .sub,
 .tw-pending #hero .scroll-cue {
-  visibility: hidden;
-}
-/* -------- Section title one-shot reveal (on scroll-into-view) -------- */
-.tw-titles-pending section:not(#hero) .s-title:not(.tw-shown) {
   visibility: hidden;
 }
 .reveal-caret {
@@ -604,7 +593,6 @@ section.in-view .section-inner { opacity: 1; transform: none; }
   border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.04);
   transform: translateY(-2px);
-  outline: none;
 }
 #projects .card .code {
   font-family: var(--f-mono);
@@ -929,7 +917,6 @@ section.in-view .section-inner { opacity: 1; transform: none; }
 .conn-rows a:hover, .conn-rows a:focus-visible {
   color: var(--accent);
   border-color: var(--accent);
-  outline: none;
 }
 .conn-rows .k {
   font-family: var(--f-mono);
@@ -960,7 +947,7 @@ section.in-view .section-inner { opacity: 1; transform: none; }
   border-top: 1px solid var(--line-faint);
 }
 .source a { color: var(--fg-mute); transition: color var(--t-fast); }
-.source a:hover, .source a:focus-visible { color: var(--accent); outline: none; }
+.source a:hover, .source a:focus-visible { color: var(--accent); }
 
 @keyframes status-pulse {
   50% { opacity: 0.35; }
@@ -994,15 +981,18 @@ section.in-view .section-inner { opacity: 1; transform: none; }
   .stamp { font-size: 10.5px; }
   .blocks { gap: 20px; }
   .block-h { font-size: 24px; }
+  /* The cycling word wraps the typer line to two lines; reserve them so the centred hero does not shift. */
+  .typer-line { min-height: calc(2 * 1.15em); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .bg-ascii, .bg-halftone, .bg-grain { display: block; }
-  .section-inner { opacity: 1 !important; transform: none !important; transition: none !important; }
   .typer-line .caret, .final-cursor, .scroll-cue { animation: none !important; }
   .scroller { scroll-behavior: auto; }
 }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 <script>
 /* Hide hero pre-paint so the typewriter reveal can run without a flash.
@@ -1010,7 +1000,7 @@ section.in-view .section-inner { opacity: 1; transform: none; }
 (function () {
   try {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    document.documentElement.classList.add('tw-pending', 'tw-titles-pending');
+    document.documentElement.classList.add('tw-pending');
   } catch (e) { /* no-op */ }
 })();
 </script>
@@ -1055,7 +1045,7 @@ section.in-view .section-inner { opacity: 1; transform: none; }
 <div class="bg-layer bg-grain" aria-hidden="true"></div>
 
 <header class="chrome chrome--top" role="banner">
-  <span class="crumb-wrap"><span class="dot"></span><span id="crumb">Hero</span></span>
+  <span class="crumb-wrap"><span class="dot"></span><span id="crumb">lucholabs.dev/lab</span></span>
   <span class="chrome-links">
     <% if (it.locale === 'es') { %>
     <a class="locale-toggle cv-link" href="https://lucholabs.dev/lab" aria-label="Switch to English">EN</a>
@@ -1089,19 +1079,19 @@ section.in-view .section-inner { opacity: 1; transform: none; }
       <div class="blocks">
         <div class="block">
           <div class="block-h"><span class="n">01.</span><%= it.t({ en: 'Systems Thinking', es: 'Pensamiento Sistémico' }, it.locale) %></div>
-          <div class="block-body"><%= it.t({ en: "Real automation isn't writing scripts. It's finding the seam where a workflow leaks — friction between APIs, hidden manual steps, missing observability — and rebuilding it. The open-source live-captioning system in my thesis didn't optimize a model; it closed a tooling gap that locked hearing-impaired students out of lectures. The same lens runs through every project here.", es: 'La automatización real no es escribir scripts. Es encontrar la grieta por donde un flujo de trabajo se fuga — fricción entre APIs, pasos manuales escondidos, observabilidad faltante — y reconstruirlo. El sistema open-source de subtitulado en vivo de mi tesis no optimizó un modelo; cerró una brecha de tooling que dejaba a estudiantes con discapacidad auditiva fuera de las clases. La misma mirada atraviesa cada proyecto aquí.' }, it.locale) %></div>
+          <div class="block-body"><%= it.t({ en: "Real automation goes deeper than writing scripts. It's finding the seam where a workflow leaks (friction between APIs, hidden manual steps, missing observability) and rebuilding it. The open-source live-captioning system in my thesis didn't optimize a model; it closed a tooling gap that locked hearing-impaired students out of lectures. The same lens runs through every project here.", es: 'La automatización real va más allá de escribir scripts. Es encontrar la grieta por donde un flujo de trabajo se fuga (fricción entre APIs, pasos manuales escondidos, observabilidad faltante) y reconstruirlo. El sistema open-source de subtitulado en vivo de mi tesis no optimizó un modelo; cerró una brecha de tooling que dejaba a estudiantes con discapacidad auditiva fuera de las clases. La misma mirada atraviesa cada proyecto aquí.' }, it.locale) %></div>
         </div>
         <div class="block">
           <div class="block-h"><span class="n">02.</span><%= it.t({ en: 'AI as Infrastructure', es: 'IA como Infraestructura' }, it.locale) %></div>
-          <div class="block-body"><%= it.t({ en: "LLMs aren't the product; they're a runtime — and a runtime is only as good as the context you feed it. The real infrastructure is everything around the model: retrieval, grounding, shared memory, and the trust boundary that decides which inputs an agent is allowed to act on. My thesis didn't fine-tune a speech model; it integrated an open-source one (Mozilla DeepSpeech) into a working website for a Colombian classroom. SUPERFARM is the same idea — a shared context the agents reason over. Context is the engineering. The model is the easy part.", es: 'Los LLMs no son el producto; son un runtime — y un runtime vale tanto como el contexto que le das. La verdadera infraestructura es todo lo que rodea al modelo: recuperación, grounding, memoria compartida y el límite de confianza que decide sobre qué entradas puede actuar un agente. Mi tesis no afinó un modelo de voz; integró uno de código abierto (Mozilla DeepSpeech) en un sitio web funcional para un salón colombiano. SUPERFARM es la misma idea — un contexto compartido sobre el que razonan los agentes. El contexto es la ingeniería. El modelo es la parte fácil.' }, it.locale) %></div>
+          <div class="block-body"><%= it.t({ en: "LLMs aren't the product; they're a runtime, and a runtime is only as good as the context you feed it. The real infrastructure is everything around the model: retrieval, grounding, shared memory, and the trust boundary that decides which inputs an agent is allowed to act on. My thesis didn't fine-tune a speech model; it integrated an open-source one (Mozilla DeepSpeech) into a working website for a Colombian classroom. SUPERFARM is the same idea: a shared context the agents reason over. Context is the engineering. The model is the easy part.", es: 'Los LLMs no son el producto; son un runtime, y un runtime vale tanto como el contexto que le das. La verdadera infraestructura es todo lo que rodea al modelo: recuperación, grounding, memoria compartida y el límite de confianza que decide sobre qué entradas puede actuar un agente. Mi tesis no afinó un modelo de voz; integró uno de código abierto (Mozilla DeepSpeech) en un sitio web funcional para un salón colombiano. SUPERFARM es la misma idea: un contexto compartido sobre el que razonan los agentes. El contexto es la ingeniería. El modelo es la parte fácil.' }, it.locale) %></div>
         </div>
         <div class="block">
           <div class="block-h"><span class="n">03.</span><%= it.t({ en: 'Cross-Domain Vision', es: 'Visión Multidominio' }, it.locale) %></div>
-          <div class="block-body"><%= it.t({ en: 'A live-captioning thesis that SENA Regional Amazonas adopted. A WhatsApp-first utility-disruption layer for Bogotá. A WhatsApp assistant for a bird reserve. A job-search sourcer over employer career pages. The shape isn\'t a vertical; it\'s a refusal to over-specialize when the plumbing is missing everywhere.', es: 'Una tesis de subtitulado en vivo que adoptó el SENA Regional Amazonas. Una capa WhatsApp-first sobre interrupciones de servicios públicos en Bogotá. Un asistente de WhatsApp para una reserva de aves. Un buscador de vacantes sobre los portales de empleo de las empresas. La forma no es una vertical; es una negativa a sobre-especializarse cuando la plomería falta en todas partes.' }, it.locale) %></div>
+          <div class="block-body"><%= it.t({ en: 'A live-captioning thesis that SENA Regional Amazonas adopted. A WhatsApp-first utility-disruption layer for Bogotá. A WhatsApp assistant for a bird reserve. A job-search sourcer over employer career pages. The shape is breadth on purpose: I refuse to over-specialize when the plumbing is missing everywhere.', es: 'Una tesis de subtitulado en vivo que adoptó el SENA Regional Amazonas. Una capa WhatsApp-first sobre interrupciones de servicios públicos en Bogotá. Un asistente de WhatsApp para una reserva de aves. Un buscador de vacantes sobre los portales de empleo de las empresas. La forma es amplitud a propósito: me niego a sobre-especializarme cuando la plomería falta en todas partes.' }, it.locale) %></div>
         </div>
         <div class="block">
           <div class="block-h"><span class="n">04.</span><%= it.t({ en: 'Builder-Lab Identity', es: 'Identidad Builder-Lab' }, it.locale) %></div>
-          <div class="block-body"><%= it.t({ en: '/lab is what it says. One project is in build (cameIAndo). One has a paying client and is paused until January 2027 (the WhatsApp assistant). SUPERFARM is a research note. The rest are archived: Mirai, Boveda, HayCorte and Klipper Copilot have postmortems below, and Anti-Phishing Shield stayed a design. The credibility isn\'t a hit rate; it\'s the willingness to write the postmortem.', es: '/lab es lo que dice. Un proyecto está en construcción (cameIAndo). Otro tiene un cliente de pago y está en pausa hasta enero de 2027 (el asistente de WhatsApp). SUPERFARM es una nota de investigación. El resto está archivado: Mirai, Boveda, HayCorte y Klipper Copilot tienen postmortems abajo, y Anti-Phishing Shield se quedó en diseño. La credibilidad no es una tasa de aciertos; es la disposición a escribir el postmortem.' }, it.locale) %></div>
+          <div class="block-body"><%= it.t({ en: '/lab is what it says. One project is in build (cameIAndo). One has a paying client and is paused until January 2027 (the WhatsApp assistant). SUPERFARM is a research note. The rest are archived: Mirai, Boveda, HayCorte and Klipper Copilot have postmortems below, and Anti-Phishing Shield stayed a design. The credibility comes from the willingness to write the postmortem.', es: '/lab es lo que dice. Un proyecto está en construcción (cameIAndo). Otro tiene un cliente de pago y está en pausa hasta enero de 2027 (el asistente de WhatsApp). SUPERFARM es una nota de investigación. El resto está archivado: Mirai, Boveda, HayCorte y Klipper Copilot tienen postmortems abajo, y Anti-Phishing Shield se quedó en diseño. La credibilidad viene de la disposición a escribir el postmortem.' }, it.locale) %></div>
         </div>
       </div>
     </div>
@@ -1150,7 +1140,7 @@ section.in-view .section-inner { opacity: 1; transform: none; }
           </ul>
         </div>
       </div>
-      <div class="creds"><span class="k"><%= it.t({ en: 'Credentials —', es: 'Credenciales —' }, it.locale) %></span>AI Automation Engineering · Coderhouse · 2025</div>
+      <div class="creds"><span class="k"><%= it.t({ en: 'Credentials:', es: 'Credenciales:' }, it.locale) %></span>AI Automation Engineering · Coderhouse · 2025</div>
     </div>
   </section>
 
@@ -1194,7 +1184,7 @@ section.in-view .section-inner { opacity: 1; transform: none; }
       <div class="tagline-row"><%= it.t({ en: 'Job search for Colombia: it reads employer career pages and hands you one filtered list a day.', es: 'Búsqueda de empleo para Colombia: lee los portales de empleo de las empresas y te entrega una lista filtrada al día.' }, it.locale) %></div>
       <div class="desc"><%= it.t({ en: 'A job-search tool for Colombia. The goal is to automate the search, not the application: it finds and filters openings, and the person applies. I am building it now, until January 2027.', es: 'Una herramienta de búsqueda de empleo para Colombia. La meta es automatizar la búsqueda, no la postulación: encuentra y filtra vacantes, y la persona se postula. Lo estoy construyendo ahora, hasta enero de 2027.' }, it.locale) %></div>
       <ul class="feats">
-        <li><%= it.t({ en: 'what runs today (since December 15, 2026): a sourcer that reads public employer career portals on five hiring platforms — Teamtailor, SmartRecruiters, Pandapé, Greenhouse, Lever', es: 'lo que corre hoy (desde el 15 de diciembre de 2026): un buscador que lee los portales de empleo públicos de las empresas en cinco plataformas de contratación — Teamtailor, SmartRecruiters, Pandapé, Greenhouse, Lever' }, it.locale) %></li>
+        <li><%= it.t({ en: 'what runs today (since December 15, 2026): a sourcer that reads public employer career portals on five hiring platforms: Teamtailor, SmartRecruiters, Pandapé, Greenhouse, Lever', es: 'lo que corre hoy (desde el 15 de diciembre de 2026): un buscador que lee los portales de empleo públicos de las empresas en cinco plataformas de contratación: Teamtailor, SmartRecruiters, Pandapé, Greenhouse, Lever' }, it.locale) %></li>
         <li><%= it.t({ en: 'one filtered list a day, on a daily timer; the first run stored 8,554 postings from 90 employers', es: 'una lista filtrada al día, con un temporizador diario; la primera ejecución guardó 8.554 vacantes de 90 empresas' }, it.locale) %></li>
         <li><%= it.t({ en: 'built by AI coding agents to my specification; independent agents check each adapter against the portals\' own counters', es: 'construido por agentes de IA de programación según mi especificación; agentes independientes verifican cada adaptador contra los contadores de los propios portales' }, it.locale) %></li>
         <li><%= it.t({ en: 'I am its first user, for my own job search', es: 'yo soy su primer usuario, para mi propia búsqueda de empleo' }, it.locale) %></li>
@@ -1255,16 +1245,16 @@ section.in-view .section-inner { opacity: 1; transform: none; }
       <div class="cols-2">
         <div class="col">
           <h3><%= it.t({ en: 'Now /', es: 'Ahora /' }, it.locale) %></h3>
-          <p><%= it.t({ en: 'cameIAndo — building now, until January 2027 · WhatsApp assistant for Reserva Natural Fute — paused until January 2027', es: 'cameIAndo — en construcción, hasta enero de 2027 · Asistente de WhatsApp para la Reserva Natural Fute — en pausa hasta enero de 2027' }, it.locale) %></p>
+          <p><%= it.t({ en: 'cameIAndo: building now, until January 2027 · WhatsApp assistant for Reserva Natural Fute: paused until January 2027', es: 'cameIAndo: en construcción, hasta enero de 2027 · Asistente de WhatsApp para la Reserva Natural Fute: en pausa hasta enero de 2027' }, it.locale) %></p>
         </div>
         <div class="col">
           <h3><%= it.t({ en: 'Looking for /', es: 'Busco /' }, it.locale) %></h3>
           <p><%= it.t({ en: 'Actively looking for a full-time remote role in AI automation, or in technical support or operations. Startups that build with AI agents especially. Also: AI assistants for small businesses, and agent setup for small dev teams.', es: 'Busco activamente un rol remoto de tiempo completo en automatización con IA, o en soporte técnico u operaciones. Sobre todo en startups que construyen con agentes de IA. También: asistentes de IA para pequeños negocios y configuración de agentes para equipos de desarrollo pequeños.' }, it.locale) %></p>
         </div>
       </div>
-      <div class="past"><span class="tag">[<%= it.t({ en: 'talk · past', es: 'charla · pasada' }, it.locale) %>]</span><%= it.t({ en: 'AI Tinkerers Bogotá — Cámara de Comercio, May 2026 — Lightning talk on the organizational context layer', es: 'AI Tinkerers Bogotá — Cámara de Comercio, mayo 2026 — Charla relámpago sobre la capa de contexto organizacional' }, it.locale) %></div>
-      <div class="past"><span class="tag">[<%= it.t({ en: 'talk · past', es: 'charla · pasada' }, it.locale) %>]</span><%= it.t({ en: 'AI & Cybersecurity Forum — Bogotá, May 2026 — Panelist: "Cybersecurity in the Golden Era of AI"', es: 'Foro de IA y Ciberseguridad — Bogotá, mayo 2026 — Panelista: "Ciberseguridad en la Era Dorada de la IA"' }, it.locale) %></div>
-      <div class="past"><span class="tag">[<%= it.t({ en: 'talk · past', es: 'charla · pasada' }, it.locale) %>]</span><%= it.t({ en: 'Cybersecurity Forum — Bogotá, 2025 — Panelist on network security and infrastructure', es: 'Foro de Ciberseguridad — Bogotá, 2025 — Panelista sobre seguridad de redes e infraestructura' }, it.locale) %></div>
+      <div class="past"><span class="tag">[<%= it.t({ en: 'talk · past', es: 'charla · pasada' }, it.locale) %>]</span><%= it.t({ en: 'AI Tinkerers Bogotá, Cámara de Comercio, May 2026. Lightning talk on the organizational context layer', es: 'AI Tinkerers Bogotá, Cámara de Comercio, mayo 2026. Charla relámpago sobre la capa de contexto organizacional' }, it.locale) %></div>
+      <div class="past"><span class="tag">[<%= it.t({ en: 'talk · past', es: 'charla · pasada' }, it.locale) %>]</span><%= it.t({ en: 'AI & Cybersecurity Forum, Bogotá, May 2026. Panelist: "Cybersecurity in the Golden Era of AI"', es: 'Foro de IA y Ciberseguridad, Bogotá, mayo 2026. Panelista: "Ciberseguridad en la Era Dorada de la IA"' }, it.locale) %></div>
+      <div class="past"><span class="tag">[<%= it.t({ en: 'talk · past', es: 'charla · pasada' }, it.locale) %>]</span><%= it.t({ en: 'Cybersecurity Forum, Bogotá, 2025. Panelist on network security and infrastructure', es: 'Foro de Ciberseguridad, Bogotá, 2025. Panelista sobre seguridad de redes e infraestructura' }, it.locale) %></div>
     </div>
   </section>
 
@@ -1284,7 +1274,7 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
         <div class="entry-head">
           <span class="tag-killed"><%= it.t({ en: 'Stopped before launch', es: 'Detenido antes del lanzamiento' }, it.locale) %></span>
           <span class="slug-strike">mirai</span>
-          <span class="entry-sub"><%= it.t({ en: 'pre-launch ai startup — 2026', es: 'startup de ia previa al lanzamiento — 2026' }, it.locale) %></span>
+          <span class="entry-sub"><%= it.t({ en: 'pre-launch ai startup, 2026', es: 'startup de ia previa al lanzamiento, 2026' }, it.locale) %></span>
         </div>
         <h3><%= it.t({ en: 'What it was', es: 'Qué era' }, it.locale) %></h3>
         <p><%= it.t({ en: 'Mirai Super Intelligence was a pre-launch AI startup. I was co-founder and CTO from August to December 2026. We stopped before launch when the money ran out; we had no outside users.', es: 'Mirai Super Intelligence fue una startup de IA en etapa previa al lanzamiento. Fui cofundador y CTO de agosto a diciembre de 2026. Nos detuvimos antes del lanzamiento cuando se acabó el dinero; no tuvimos usuarios externos.' }, it.locale) %></p>
@@ -1307,7 +1297,7 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
         <div class="entry-head">
           <span class="tag-killed"><%= it.t({ en: 'Killed', es: 'Muerto' }, it.locale) %></span>
           <span class="slug-strike">boveda</span>
-          <span class="entry-sub"><%= it.t({ en: 'local-first finance — colombian bank exports', es: 'finanzas local-first — exportes de bancos colombianos' }, it.locale) %></span>
+          <span class="entry-sub"><%= it.t({ en: 'local-first finance: colombian bank exports', es: 'finanzas local-first: exportes de bancos colombianos' }, it.locale) %></span>
         </div>
         <h3><%= it.t({ en: 'What it was', es: 'Qué era' }, it.locale) %></h3>
         <p><%= it.t({ en: 'Boveda was a local-first finance tool over Colombian bank exports. I decommissioned it for two reasons.', es: 'Boveda era una herramienta de finanzas local-first sobre exportes de bancos colombianos. La descontinué por dos razones.' }, it.locale) %></p>
@@ -1328,7 +1318,7 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
         <div class="entry-head">
           <span class="tag-killed"><%= it.t({ en: 'Killed', es: 'Muerto' }, it.locale) %></span>
           <span class="slug-strike">haycorte</span>
-          <span class="entry-sub"><%= it.t({ en: 'urban disruption intelligence — bogotá', es: 'inteligencia sobre interrupciones urbanas — bogotá' }, it.locale) %></span>
+          <span class="entry-sub"><%= it.t({ en: 'urban disruption intelligence, bogotá', es: 'inteligencia sobre interrupciones urbanas, bogotá' }, it.locale) %></span>
         </div>
         <h3><%= it.t({ en: 'What it was', es: 'Qué era' }, it.locale) %></h3>
         <p><%= it.t({ en: 'WhatsApp-first infrastructure intelligence platform for utility outages (water / electricity / gas) in Bogotá. Bridged the gap between official utility info and how residents already share information in WhatsApp groups.', es: 'Plataforma de inteligencia de infraestructura WhatsApp-first para cortes de servicios (agua / luz / gas) en Bogotá. Cerraba la brecha entre la información oficial de las empresas de servicios y la forma en que los residentes ya comparten información en grupos de WhatsApp.' }, it.locale) %></p>
@@ -1336,7 +1326,7 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
         <p><%= it.t({ en: 'Real communication problem; the gap is real.', es: 'Problema de comunicación real; la brecha existe.' }, it.locale) %></p>
         <h3><%= it.t({ en: 'Why it died', es: 'Por qué murió' }, it.locale) %></h3>
         <ul class="why">
-          <li><b><%= it.t({ en: 'Infrastructure dependence.', es: 'Dependencia de infraestructura.' }, it.locale) %></b> <%= it.t({ en: 'WhatsApp automation, utility scraping, geolocation, cloud APIs — none of it under your control. Continuous reliability required from day one because users only show up during stressful events; one scraper failure or blocked WA flow burns trust instantly.', es: 'Automatización de WhatsApp, scraping de empresas de servicios, geolocalización, APIs cloud — nada bajo tu control. Confiabilidad continua exigida desde el día uno porque los usuarios solo aparecen en eventos estresantes; un fallo de scraper o un flujo de WA bloqueado quema la confianza al instante.' }, it.locale) %></li>
+          <li><b><%= it.t({ en: 'Infrastructure dependence.', es: 'Dependencia de infraestructura.' }, it.locale) %></b> <%= it.t({ en: 'WhatsApp automation, utility scraping, geolocation, cloud APIs: none of it under your control. Continuous reliability required from day one because users only show up during stressful events; one scraper failure or blocked WA flow burns trust instantly.', es: 'Automatización de WhatsApp, scraping de empresas de servicios, geolocalización, APIs cloud: nada bajo tu control. Confiabilidad continua exigida desde el día uno porque los usuarios solo aparecen en eventos estresantes; un fallo de scraper o un flujo de WA bloqueado quema la confianza al instante.' }, it.locale) %></li>
           <li><b><%= it.t({ en: 'Business-structure mismatch.', es: 'Estructura de negocio incompatible.' }, it.locale) %></b> <%= it.t({ en: 'Behaves like a public-utility layer; monetizes like SaaS. Individuals won\'t pay for outage info. The strongest path (building admins / property mgmt) needs manual sales, onboarding, local ops.', es: 'Se comporta como una capa de servicio público; se monetiza como SaaS. Los individuos no pagan por información de cortes. El camino más fuerte (administradores de edificios / gestión de propiedades) exige ventas manuales, onboarding y operaciones locales.' }, it.locale) %></li>
           <li><b><%= it.t({ en: 'Episodic engagement.', es: 'Uso episódico.' }, it.locale) %></b> <%= it.t({ en: 'Users only care during outages. Retention depends on scheduled maintenance alerts and community participation, which delays self-sustainability.', es: 'A los usuarios solo les importa durante los cortes. La retención depende de alertas de mantenimientos programados y de participación comunitaria, lo que retrasa la auto-sostenibilidad.' }, it.locale) %></li>
           <li><b><%= it.t({ en: 'Capital vs. operational burden.', es: 'Capital vs. carga operativa.' }, it.locale) %></b> <%= it.t({ en: 'Infrastructure-heavy with insufficient early revenue to justify the load. Without capital or a dedicated ops layer, it operates at a loss for too long.', es: 'Infraestructura pesada con ingresos tempranos insuficientes para justificar la carga. Sin capital ni una capa de operaciones dedicada, opera en pérdidas demasiado tiempo.' }, it.locale) %></li>
@@ -1353,13 +1343,13 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
           <span class="entry-sub"><%= it.t({ en: 'ai companion for orcaslicer + klipper', es: 'compañero ai para orcaslicer + klipper' }, it.locale) %></span>
         </div>
         <h3><%= it.t({ en: 'What it was', es: 'Qué era' }, it.locale) %></h3>
-        <p><%= it.t({ en: 'An AI-assisted companion layer for OrcaSlicer and Klipper — analyzing slicer profiles, validating printer constraints, and recommending safer print settings for high-performance 3D printers.', es: 'Una capa companion asistida por IA para OrcaSlicer y Klipper — analizando perfiles del slicer, validando restricciones de la impresora y recomendando ajustes de impresión más seguros para impresoras 3D de alto rendimiento.' }, it.locale) %></p>
+        <p><%= it.t({ en: 'An AI-assisted companion layer for OrcaSlicer and Klipper, analyzing slicer profiles, validating printer constraints, and recommending safer print settings for high-performance 3D printers.', es: 'Una capa companion asistida por IA para OrcaSlicer y Klipper, analizando perfiles del slicer, validando restricciones de la impresora y recomendando ajustes de impresión más seguros para impresoras 3D de alto rendimiento.' }, it.locale) %></p>
         <h3><%= it.t({ en: 'Why it\'s strong', es: 'Por qué tenía fuerza' }, it.locale) %></h3>
         <p><%= it.t({ en: 'Real systems-engineering pain; tuning these printers is genuinely hard.', es: 'Dolor real de ingeniería de sistemas; afinar estas impresoras es genuinamente difícil.' }, it.locale) %></p>
         <h3><%= it.t({ en: 'Why it died', es: 'Por qué murió' }, it.locale) %></h3>
         <ul class="why">
           <li><b><%= it.t({ en: 'Infra cost > realistic revenue.', es: 'Costo de infra > ingresos realistas.' }, it.locale) %></b> <%= it.t({ en: 'Reliable optimization needs large datasets of printer configs and failures, telemetry ingestion, hardware-specific tuning models, and continuous testing across many printer variants. Support burden disproportionate to likely revenue.', es: 'Una optimización confiable necesita grandes datasets de configuraciones y fallos de impresoras, ingesta de telemetría, modelos de tuning específicos por hardware y testing continuo en muchas variantes de impresoras. Carga de soporte desproporcionada frente a los ingresos probables.' }, it.locale) %></li>
-          <li><b><%= it.t({ en: 'Audience economics.', es: 'Economía de la audiencia.' }, it.locale) %></b> <%= it.t({ en: 'Target users (advanced hobbyists) are technically capable, price-sensitive, and resistant to subscriptions — hard acquisition and retention without a large community presence or distribution channel.', es: 'Los usuarios objetivo (hobbyistas avanzados) son técnicamente capaces, sensibles al precio y resistentes a las suscripciones — adquisición y retención duras sin presencia comunitaria fuerte o canal de distribución.' }, it.locale) %></li>
+          <li><b><%= it.t({ en: 'Audience economics.', es: 'Economía de la audiencia.' }, it.locale) %></b> <%= it.t({ en: 'Target users (advanced hobbyists) are technically capable, price-sensitive, and resistant to subscriptions: hard acquisition and retention without a large community presence or distribution channel.', es: 'Los usuarios objetivo (hobbyistas avanzados) son técnicamente capaces, sensibles al precio y resistentes a las suscripciones: adquisición y retención duras sin presencia comunitaria fuerte o canal de distribución.' }, it.locale) %></li>
           <li><b><%= it.t({ en: 'Trust-fragile category.', es: 'Categoría frágil en confianza.' }, it.locale) %></b> <%= it.t({ en: 'Inconsistent recommendations or one failed print suggestion burns trust fast. High API and hosting costs while debugging edge cases make the early stage punishing.', es: 'Recomendaciones inconsistentes o una sola sugerencia de impresión fallida queman la confianza rápido. Costos altos de API y hosting mientras se debuggean casos borde hacen castigadora la etapa temprana.' }, it.locale) %></li>
           <li><b><%= it.t({ en: 'Strategic fit.', es: 'Encaje estratégico.' }, it.locale) %></b> <%= it.t({ en: 'Better classed as a systems-engineering experiment than a product right now; infrastructure and validation requirements exceed probable short-term return. A loss-making launch is strategically unrealistic at this stage.', es: 'Mejor clasificado como un experimento de ingeniería de sistemas que como producto ahora mismo; los requisitos de infraestructura y validación exceden el retorno probable a corto plazo. Un lanzamiento en pérdidas es estratégicamente irrealista en esta etapa.' }, it.locale) %></li>
         </ul>
@@ -1378,7 +1368,7 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
         <div><span class="k"><%= it.t({ en: 'role', es: 'rol' }, it.locale) %></span><span class="arrow">→</span><%= it.t({ en: 'Quality Assurance Specialist (contract) · Funktronic Labs (Los Angeles, USA, Remote) · Jan–Dec 2024', es: 'Especialista en aseguramiento de calidad (contrato) · Funktronic Labs (Los Ángeles, EE. UU., Remoto) · ene–dic 2024' }, it.locale) %></div>
         <div><span class="k"><%= it.t({ en: 'role', es: 'rol' }, it.locale) %></span><span class="arrow">→</span><%= it.t({ en: 'Technical Support Professional · Spooky House (Bogotá) · Jan 2020–Dec 2022', es: 'Profesional de soporte técnico · Spooky House (Bogotá) · ene 2020–dic 2022' }, it.locale) %></div>
         <div><span class="k"><%= it.t({ en: 'cert', es: 'cert' }, it.locale) %></span><span class="arrow">→</span>AI Automation Engineering · Coderhouse · 2025</div>
-        <div><span class="k"><%= it.t({ en: 'thesis', es: 'tesis' }, it.locale) %></span><span class="arrow">→</span><%= it.t({ en: 'Meritorious thesis (Mención de Honor) · 2022–2023 — adopted by SENA Regional Amazonas', es: 'Tesis meritoria (Mención de Honor) · 2022–2023 — adoptada por el SENA Regional Amazonas' }, it.locale) %></div>
+        <div><span class="k"><%= it.t({ en: 'thesis', es: 'tesis' }, it.locale) %></span><span class="arrow">→</span><%= it.t({ en: 'Meritorious thesis (Mención de Honor) · 2022–2023, adopted by SENA Regional Amazonas', es: 'Tesis meritoria (Mención de Honor) · 2022–2023, adoptada por el SENA Regional Amazonas' }, it.locale) %></div>
         <a href="<%= it.locale === 'es' ? 'https://lucholabs.dev/es/' : 'https://lucholabs.dev' %>" target="_blank" rel="noopener"><span class="k"><%= it.t({ en: 'full', es: 'full' }, it.locale) %></span><span class="arrow">→</span><%= it.t({ en: 'View full CV ↗', es: 'Ver CV completo ↗' }, it.locale) %></a>
       </div>
     </div>
@@ -1414,7 +1404,7 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
 
 <footer class="chrome chrome--bot" role="contentinfo">
   <div class="stamp">
-    <span id="stamp-current">01</span><span class="stamp-sep">/</span><span>14</span><span class="stamp-sep">—</span><span id="stamp-label">Hero</span>
+    <span id="stamp-current">01</span><span class="stamp-sep">/</span><span>14</span><span class="stamp-sep">—</span><span id="stamp-label">lucholabs.dev/lab</span>
   </div>
   <div class="pager">
     <button class="pbtn" id="pbtn-prev" aria-label="previous section" disabled>
@@ -1520,7 +1510,9 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
     // tagline intentionally excluded: it stays statically visible (w4-lab-audit L2)
     const targets = [wordmark, label, sub, scrollCue].filter(Boolean);
 
-    // Lock heights + clear contents while still visibility:hidden
+    // Lock heights + clear contents while still visibility:hidden.
+    // The typer line keeps its height: its label is inline, so min-height on it does nothing.
+    if (typerLine) typerLine.style.minHeight = typerLine.getBoundingClientRect().height + 'px';
     targets.forEach(el => {
       const h = el.getBoundingClientRect().height;
       if (h > 0) el.style.minHeight = h + 'px';
@@ -1560,7 +1552,7 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
   const nextBtn = document.getElementById('pbtn-next');
 
   const SECTION_LABELS = <%~ JSON.stringify({
-    hero: it.t({ en: 'Hero', es: 'Hero' }, it.locale),
+    hero: 'lucholabs.dev/lab',
     manifesto: it.t({ en: 'Manifesto', es: 'Manifiesto' }, it.locale),
     thesis: it.t({ en: 'Thesis', es: 'Tesis' }, it.locale),
     stack: it.t({ en: 'Stack', es: 'Stack' }, it.locale),
@@ -1579,22 +1571,6 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
   let currentSectionId = 'hero';
   let currentIdx = 0;
 
-  const revealedSectionTitles = new Set();
-  function revealSectionTitle(section) {
-    if (reduceMotion || !section || revealedSectionTitles.has(section.id)) return;
-    const title = section.querySelector('.s-title');
-    if (!title) return;
-    revealedSectionTitles.add(section.id);
-    const h = title.getBoundingClientRect().height;
-    if (h > 0) title.style.minHeight = h + 'px';
-    const originalHtml = title.innerHTML;
-    title.innerHTML = '';
-    title.classList.add('tw-shown');
-    typeHTML(title, originalHtml, 55).then(() => {
-      title.style.minHeight = '';
-    });
-  }
-
   function applyIndex(idx) {
     currentIdx = idx;
     const s = sections[idx];
@@ -1607,14 +1583,12 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
     prevBtn.disabled = idx <= 0;
     nextBtn.disabled = idx >= sections.length - 1;
     if (history.replaceState) history.replaceState(null, '', '#' + s.id);
-    revealSectionTitle(s);
   }
 
   const observer = new IntersectionObserver((entries) => {
     let best = null, bestRatio = 0;
     for (const e of entries) {
       if (e.intersectionRatio > bestRatio) { best = e.target; bestRatio = e.intersectionRatio; }
-      if (e.intersectionRatio > 0.2) e.target.classList.add('in-view');
     }
     if (best && bestRatio > 0.4 && best.id !== currentSectionId) {
       const idx = sections.findIndex(x => x.id === best.id);
@@ -1622,26 +1596,6 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
     }
   }, { root: scroller, threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] });
   sections.forEach(s => observer.observe(s));
-
-  // Dedicated observer for section titles — independent of section size.
-  // The main observer above only fires applyIndex() when a section reaches
-  // intersectionRatio > 0.4, which never happens for very tall sections
-  // (like #archive) where viewport / section-height < 0.4. The title is a
-  // small element, so observing it directly with a low threshold lets the
-  // typewriter reveal fire reliably as soon as the title enters view.
-  if (!reduceMotion) {
-    const titleObserver = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const section = entry.target.closest('section');
-        if (section) revealSectionTitle(section);
-        titleObserver.unobserve(entry.target);
-      }
-    }, { root: scroller, threshold: 0.1 });
-    document
-      .querySelectorAll('section:not(#hero) .s-title')
-      .forEach(t => titleObserver.observe(t));
-  }
 
   // Initial hash routing
   if (location.hash && location.hash.length > 1) {
@@ -1669,7 +1623,6 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
     if (nextIdx !== currentIdx) { e.preventDefault(); goto(nextIdx); }
   });
 
-  sections[0].classList.add('in-view');
 })();
 </script>
 
@@ -1781,22 +1734,9 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
   var rz;
   function onResize() { clearTimeout(rz); rz = setTimeout(function () { stop(); build(); start(); }, 200); }
 
-  // Re-randomize the scattered words on scroll (throttled).
-  var sg = 0;
-  function onScroll() {
-    if (reduceMotion || !cells) return;
-    var now = Date.now();
-    if (now - sg < 120) return;
-    sg = now;
-    scatter();
-  }
-
   build();
   start();
   window.addEventListener('resize', onResize, { passive: true });
-  window.addEventListener('scroll', onScroll, { passive: true });
-  var scroller = document.getElementById('scroller');
-  if (scroller) scroller.addEventListener('scroll', onScroll, { passive: true });
   document.addEventListener('visibilitychange', function () { if (document.hidden) { stop(); } else { start(); } });
 })();
 </script>

@@ -98,7 +98,7 @@ a { color: inherit; text-decoration: none; }
   display: block;
   width: 100%;
   height: 100%;
-  opacity: 0.10;
+  opacity: 0.05;
   mix-blend-mode: lighten;
 }
 .bg-halftone {
@@ -108,7 +108,7 @@ a { color: inherit; text-decoration: none; }
   opacity: 0.45;
 }
 .bg-grain {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNjAnIGhlaWdodD0nMTYwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9JzAuOScgbnVtT2N0YXZlcz0nMicgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0nMCAwIDAgMCAxICAwIDAgMCAwIDEgIDAgMCAwIDAgMSAgMCAwIDAgMC4wOCAwJy8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSd1cmwoI24pJy8+PC9zdmc+");
   opacity: 0.45;
   mix-blend-mode: overlay;
 }
@@ -157,7 +157,6 @@ a { color: inherit; text-decoration: none; }
 .crumb-wrap #crumb {
   color: var(--accent);
   font-weight: 500;
-  text-transform: capitalize;
 }
 
 .chrome-links {
@@ -182,7 +181,6 @@ a { color: inherit; text-decoration: none; }
   color: var(--accent);
   border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.05);
-  outline: none;
 }
 
 .locale-toggle {
@@ -221,7 +219,6 @@ a { color: inherit; text-decoration: none; }
   border-color: var(--accent);
   color: var(--accent);
   background: rgba(var(--accent-rgb), 0.06);
-  outline: none;
 }
 .pager .pbtn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
 .pager .pbtn[disabled] { opacity: 0.3; cursor: default; }
@@ -272,11 +269,7 @@ section:not(#hero)::before {
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity var(--t-med), transform var(--t-med);
 }
-section.in-view .section-inner { opacity: 1; transform: none; }
 
 /* -------- Section super-label + title (deck pattern) -------- */
 .super {
@@ -377,10 +370,6 @@ section.in-view .section-inner { opacity: 1; transform: none; }
 .tw-pending #hero .typer-line,
 .tw-pending #hero .sub,
 .tw-pending #hero .scroll-cue {
-  visibility: hidden;
-}
-/* -------- Section title one-shot reveal (on scroll-into-view) -------- */
-.tw-titles-pending section:not(#hero) .s-title:not(.tw-shown) {
   visibility: hidden;
 }
 .reveal-caret {
@@ -594,7 +583,6 @@ section.in-view .section-inner { opacity: 1; transform: none; }
   border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.04);
   transform: translateY(-2px);
-  outline: none;
 }
 #projects .card .code {
   font-family: var(--f-mono);
@@ -919,7 +907,6 @@ section.in-view .section-inner { opacity: 1; transform: none; }
 .conn-rows a:hover, .conn-rows a:focus-visible {
   color: var(--accent);
   border-color: var(--accent);
-  outline: none;
 }
 .conn-rows .k {
   font-family: var(--f-mono);
@@ -950,7 +937,7 @@ section.in-view .section-inner { opacity: 1; transform: none; }
   border-top: 1px solid var(--line-faint);
 }
 .source a { color: var(--fg-mute); transition: color var(--t-fast); }
-.source a:hover, .source a:focus-visible { color: var(--accent); outline: none; }
+.source a:hover, .source a:focus-visible { color: var(--accent); }
 
 @keyframes status-pulse {
   50% { opacity: 0.35; }
@@ -984,15 +971,18 @@ section.in-view .section-inner { opacity: 1; transform: none; }
   .stamp { font-size: 10.5px; }
   .blocks { gap: 20px; }
   .block-h { font-size: 24px; }
+  /* The cycling word wraps the typer line to two lines; reserve them so the centred hero does not shift. */
+  .typer-line { min-height: calc(2 * 1.15em); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .bg-ascii, .bg-halftone, .bg-grain { display: block; }
-  .section-inner { opacity: 1 !important; transform: none !important; transition: none !important; }
   .typer-line .caret, .final-cursor, .scroll-cue { animation: none !important; }
   .scroller { scroll-behavior: auto; }
 }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 <script>
 /* Hide hero pre-paint so the typewriter reveal can run without a flash.
@@ -1000,7 +990,7 @@ section.in-view .section-inner { opacity: 1; transform: none; }
 (function () {
   try {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    document.documentElement.classList.add('tw-pending', 'tw-titles-pending');
+    document.documentElement.classList.add('tw-pending');
   } catch (e) { /* no-op */ }
 })();
 </script>
@@ -1028,7 +1018,7 @@ section.in-view .section-inner { opacity: 1; transform: none; }
 <div class="bg-layer bg-grain" aria-hidden="true"></div>
 
 <header class="chrome chrome--top" role="banner">
-  <span class="crumb-wrap"><span class="dot"></span><span id="crumb">Hero</span></span>
+  <span class="crumb-wrap"><span class="dot"></span><span id="crumb">lucholabs.dev/lab</span></span>
   <span class="chrome-links">
         <a class="locale-toggle cv-link" href="https://lucholabs.dev/es/lab" aria-label="Cambiar a Español">ES</a>
         <a class="cv-link" href="https://lucholabs.dev/blog" aria-label="Read the blog at lucholabs.dev/blog">Blog ↗</a>
@@ -1058,19 +1048,19 @@ section.in-view .section-inner { opacity: 1; transform: none; }
       <div class="blocks">
         <div class="block">
           <div class="block-h"><span class="n">01.</span>Systems Thinking</div>
-          <div class="block-body">Real automation isn&#39;t writing scripts. It&#39;s finding the seam where a workflow leaks — friction between APIs, hidden manual steps, missing observability — and rebuilding it. The open-source live-captioning system in my thesis didn&#39;t optimize a model; it closed a tooling gap that locked hearing-impaired students out of lectures. The same lens runs through every project here.</div>
+          <div class="block-body">Real automation goes deeper than writing scripts. It&#39;s finding the seam where a workflow leaks (friction between APIs, hidden manual steps, missing observability) and rebuilding it. The open-source live-captioning system in my thesis didn&#39;t optimize a model; it closed a tooling gap that locked hearing-impaired students out of lectures. The same lens runs through every project here.</div>
         </div>
         <div class="block">
           <div class="block-h"><span class="n">02.</span>AI as Infrastructure</div>
-          <div class="block-body">LLMs aren&#39;t the product; they&#39;re a runtime — and a runtime is only as good as the context you feed it. The real infrastructure is everything around the model: retrieval, grounding, shared memory, and the trust boundary that decides which inputs an agent is allowed to act on. My thesis didn&#39;t fine-tune a speech model; it integrated an open-source one (Mozilla DeepSpeech) into a working website for a Colombian classroom. SUPERFARM is the same idea — a shared context the agents reason over. Context is the engineering. The model is the easy part.</div>
+          <div class="block-body">LLMs aren&#39;t the product; they&#39;re a runtime, and a runtime is only as good as the context you feed it. The real infrastructure is everything around the model: retrieval, grounding, shared memory, and the trust boundary that decides which inputs an agent is allowed to act on. My thesis didn&#39;t fine-tune a speech model; it integrated an open-source one (Mozilla DeepSpeech) into a working website for a Colombian classroom. SUPERFARM is the same idea: a shared context the agents reason over. Context is the engineering. The model is the easy part.</div>
         </div>
         <div class="block">
           <div class="block-h"><span class="n">03.</span>Cross-Domain Vision</div>
-          <div class="block-body">A live-captioning thesis that SENA Regional Amazonas adopted. A WhatsApp-first utility-disruption layer for Bogotá. A WhatsApp assistant for a bird reserve. A job-search sourcer over employer career pages. The shape isn&#39;t a vertical; it&#39;s a refusal to over-specialize when the plumbing is missing everywhere.</div>
+          <div class="block-body">A live-captioning thesis that SENA Regional Amazonas adopted. A WhatsApp-first utility-disruption layer for Bogotá. A WhatsApp assistant for a bird reserve. A job-search sourcer over employer career pages. The shape is breadth on purpose: I refuse to over-specialize when the plumbing is missing everywhere.</div>
         </div>
         <div class="block">
           <div class="block-h"><span class="n">04.</span>Builder-Lab Identity</div>
-          <div class="block-body">/lab is what it says. One project is in build (cameIAndo). One has a paying client and is paused until January 2027 (the WhatsApp assistant). SUPERFARM is a research note. The rest are archived: Mirai, Boveda, HayCorte and Klipper Copilot have postmortems below, and Anti-Phishing Shield stayed a design. The credibility isn&#39;t a hit rate; it&#39;s the willingness to write the postmortem.</div>
+          <div class="block-body">/lab is what it says. One project is in build (cameIAndo). One has a paying client and is paused until January 2027 (the WhatsApp assistant). SUPERFARM is a research note. The rest are archived: Mirai, Boveda, HayCorte and Klipper Copilot have postmortems below, and Anti-Phishing Shield stayed a design. The credibility comes from the willingness to write the postmortem.</div>
         </div>
       </div>
     </div>
@@ -1119,7 +1109,7 @@ section.in-view .section-inner { opacity: 1; transform: none; }
           </ul>
         </div>
       </div>
-      <div class="creds"><span class="k">Credentials —</span>AI Automation Engineering · Coderhouse · 2025</div>
+      <div class="creds"><span class="k">Credentials:</span>AI Automation Engineering · Coderhouse · 2025</div>
     </div>
   </section>
 
@@ -1163,7 +1153,7 @@ section.in-view .section-inner { opacity: 1; transform: none; }
       <div class="tagline-row">Job search for Colombia: it reads employer career pages and hands you one filtered list a day.</div>
       <div class="desc">A job-search tool for Colombia. The goal is to automate the search, not the application: it finds and filters openings, and the person applies. I am building it now, until January 2027.</div>
       <ul class="feats">
-        <li>what runs today (since December 15, 2026): a sourcer that reads public employer career portals on five hiring platforms — Teamtailor, SmartRecruiters, Pandapé, Greenhouse, Lever</li>
+        <li>what runs today (since December 15, 2026): a sourcer that reads public employer career portals on five hiring platforms: Teamtailor, SmartRecruiters, Pandapé, Greenhouse, Lever</li>
         <li>one filtered list a day, on a daily timer; the first run stored 8,554 postings from 90 employers</li>
         <li>built by AI coding agents to my specification; independent agents check each adapter against the portals&#39; own counters</li>
         <li>I am its first user, for my own job search</li>
@@ -1224,16 +1214,16 @@ section.in-view .section-inner { opacity: 1; transform: none; }
       <div class="cols-2">
         <div class="col">
           <h3>Now /</h3>
-          <p>cameIAndo — building now, until January 2027 · WhatsApp assistant for Reserva Natural Fute — paused until January 2027</p>
+          <p>cameIAndo: building now, until January 2027 · WhatsApp assistant for Reserva Natural Fute: paused until January 2027</p>
         </div>
         <div class="col">
           <h3>Looking for /</h3>
           <p>Actively looking for a full-time remote role in AI automation, or in technical support or operations. Startups that build with AI agents especially. Also: AI assistants for small businesses, and agent setup for small dev teams.</p>
         </div>
       </div>
-      <div class="past"><span class="tag">[talk · past]</span>AI Tinkerers Bogotá — Cámara de Comercio, May 2026 — Lightning talk on the organizational context layer</div>
-      <div class="past"><span class="tag">[talk · past]</span>AI &amp; Cybersecurity Forum — Bogotá, May 2026 — Panelist: &quot;Cybersecurity in the Golden Era of AI&quot;</div>
-      <div class="past"><span class="tag">[talk · past]</span>Cybersecurity Forum — Bogotá, 2025 — Panelist on network security and infrastructure</div>
+      <div class="past"><span class="tag">[talk · past]</span>AI Tinkerers Bogotá, Cámara de Comercio, May 2026. Lightning talk on the organizational context layer</div>
+      <div class="past"><span class="tag">[talk · past]</span>AI &amp; Cybersecurity Forum, Bogotá, May 2026. Panelist: &quot;Cybersecurity in the Golden Era of AI&quot;</div>
+      <div class="past"><span class="tag">[talk · past]</span>Cybersecurity Forum, Bogotá, 2025. Panelist on network security and infrastructure</div>
     </div>
   </section>
 
@@ -1253,7 +1243,7 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
         <div class="entry-head">
           <span class="tag-killed">Stopped before launch</span>
           <span class="slug-strike">mirai</span>
-          <span class="entry-sub">pre-launch ai startup — 2026</span>
+          <span class="entry-sub">pre-launch ai startup, 2026</span>
         </div>
         <h3>What it was</h3>
         <p>Mirai Super Intelligence was a pre-launch AI startup. I was co-founder and CTO from August to December 2026. We stopped before launch when the money ran out; we had no outside users.</p>
@@ -1276,7 +1266,7 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
         <div class="entry-head">
           <span class="tag-killed">Killed</span>
           <span class="slug-strike">boveda</span>
-          <span class="entry-sub">local-first finance — colombian bank exports</span>
+          <span class="entry-sub">local-first finance: colombian bank exports</span>
         </div>
         <h3>What it was</h3>
         <p>Boveda was a local-first finance tool over Colombian bank exports. I decommissioned it for two reasons.</p>
@@ -1297,7 +1287,7 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
         <div class="entry-head">
           <span class="tag-killed">Killed</span>
           <span class="slug-strike">haycorte</span>
-          <span class="entry-sub">urban disruption intelligence — bogotá</span>
+          <span class="entry-sub">urban disruption intelligence, bogotá</span>
         </div>
         <h3>What it was</h3>
         <p>WhatsApp-first infrastructure intelligence platform for utility outages (water / electricity / gas) in Bogotá. Bridged the gap between official utility info and how residents already share information in WhatsApp groups.</p>
@@ -1305,7 +1295,7 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
         <p>Real communication problem; the gap is real.</p>
         <h3>Why it died</h3>
         <ul class="why">
-          <li><b>Infrastructure dependence.</b> WhatsApp automation, utility scraping, geolocation, cloud APIs — none of it under your control. Continuous reliability required from day one because users only show up during stressful events; one scraper failure or blocked WA flow burns trust instantly.</li>
+          <li><b>Infrastructure dependence.</b> WhatsApp automation, utility scraping, geolocation, cloud APIs: none of it under your control. Continuous reliability required from day one because users only show up during stressful events; one scraper failure or blocked WA flow burns trust instantly.</li>
           <li><b>Business-structure mismatch.</b> Behaves like a public-utility layer; monetizes like SaaS. Individuals won&#39;t pay for outage info. The strongest path (building admins / property mgmt) needs manual sales, onboarding, local ops.</li>
           <li><b>Episodic engagement.</b> Users only care during outages. Retention depends on scheduled maintenance alerts and community participation, which delays self-sustainability.</li>
           <li><b>Capital vs. operational burden.</b> Infrastructure-heavy with insufficient early revenue to justify the load. Without capital or a dedicated ops layer, it operates at a loss for too long.</li>
@@ -1322,13 +1312,13 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
           <span class="entry-sub">ai companion for orcaslicer + klipper</span>
         </div>
         <h3>What it was</h3>
-        <p>An AI-assisted companion layer for OrcaSlicer and Klipper — analyzing slicer profiles, validating printer constraints, and recommending safer print settings for high-performance 3D printers.</p>
+        <p>An AI-assisted companion layer for OrcaSlicer and Klipper, analyzing slicer profiles, validating printer constraints, and recommending safer print settings for high-performance 3D printers.</p>
         <h3>Why it&#39;s strong</h3>
         <p>Real systems-engineering pain; tuning these printers is genuinely hard.</p>
         <h3>Why it died</h3>
         <ul class="why">
           <li><b>Infra cost &gt; realistic revenue.</b> Reliable optimization needs large datasets of printer configs and failures, telemetry ingestion, hardware-specific tuning models, and continuous testing across many printer variants. Support burden disproportionate to likely revenue.</li>
-          <li><b>Audience economics.</b> Target users (advanced hobbyists) are technically capable, price-sensitive, and resistant to subscriptions — hard acquisition and retention without a large community presence or distribution channel.</li>
+          <li><b>Audience economics.</b> Target users (advanced hobbyists) are technically capable, price-sensitive, and resistant to subscriptions: hard acquisition and retention without a large community presence or distribution channel.</li>
           <li><b>Trust-fragile category.</b> Inconsistent recommendations or one failed print suggestion burns trust fast. High API and hosting costs while debugging edge cases make the early stage punishing.</li>
           <li><b>Strategic fit.</b> Better classed as a systems-engineering experiment than a product right now; infrastructure and validation requirements exceed probable short-term return. A loss-making launch is strategically unrealistic at this stage.</li>
         </ul>
@@ -1347,7 +1337,7 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
         <div><span class="k">role</span><span class="arrow">→</span>Quality Assurance Specialist (contract) · Funktronic Labs (Los Angeles, USA, Remote) · Jan–Dec 2024</div>
         <div><span class="k">role</span><span class="arrow">→</span>Technical Support Professional · Spooky House (Bogotá) · Jan 2020–Dec 2022</div>
         <div><span class="k">cert</span><span class="arrow">→</span>AI Automation Engineering · Coderhouse · 2025</div>
-        <div><span class="k">thesis</span><span class="arrow">→</span>Meritorious thesis (Mención de Honor) · 2022–2023 — adopted by SENA Regional Amazonas</div>
+        <div><span class="k">thesis</span><span class="arrow">→</span>Meritorious thesis (Mención de Honor) · 2022–2023, adopted by SENA Regional Amazonas</div>
         <a href="https://lucholabs.dev" target="_blank" rel="noopener"><span class="k">full</span><span class="arrow">→</span>View full CV ↗</a>
       </div>
     </div>
@@ -1383,7 +1373,7 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
 
 <footer class="chrome chrome--bot" role="contentinfo">
   <div class="stamp">
-    <span id="stamp-current">01</span><span class="stamp-sep">/</span><span>14</span><span class="stamp-sep">—</span><span id="stamp-label">Hero</span>
+    <span id="stamp-current">01</span><span class="stamp-sep">/</span><span>14</span><span class="stamp-sep">—</span><span id="stamp-label">lucholabs.dev/lab</span>
   </div>
   <div class="pager">
     <button class="pbtn" id="pbtn-prev" aria-label="previous section" disabled>
@@ -1489,7 +1479,9 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
     // tagline intentionally excluded: it stays statically visible (w4-lab-audit L2)
     const targets = [wordmark, label, sub, scrollCue].filter(Boolean);
 
-    // Lock heights + clear contents while still visibility:hidden
+    // Lock heights + clear contents while still visibility:hidden.
+    // The typer line keeps its height: its label is inline, so min-height on it does nothing.
+    if (typerLine) typerLine.style.minHeight = typerLine.getBoundingClientRect().height + 'px';
     targets.forEach(el => {
       const h = el.getBoundingClientRect().height;
       if (h > 0) el.style.minHeight = h + 'px';
@@ -1528,26 +1520,10 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
   const prevBtn = document.getElementById('pbtn-prev');
   const nextBtn = document.getElementById('pbtn-next');
 
-  const SECTION_LABELS = {"hero":"Hero","manifesto":"Manifesto","thesis":"Thesis","stack":"Stack","projects":"Projects","cmd":"cameIAndo","wsp":"WhatsApp Assistant","phs":"Phishing Shield","sfm":"Superfarm","trust":"Trust","speaking":"Speaking","now":"Now & Next","archive":"Archive","connect":"Connect"}, sectionLabels = SECTION_LABELS;
+  const SECTION_LABELS = {"hero":"lucholabs.dev/lab","manifesto":"Manifesto","thesis":"Thesis","stack":"Stack","projects":"Projects","cmd":"cameIAndo","wsp":"WhatsApp Assistant","phs":"Phishing Shield","sfm":"Superfarm","trust":"Trust","speaking":"Speaking","now":"Now & Next","archive":"Archive","connect":"Connect"}, sectionLabels = SECTION_LABELS;
 
   let currentSectionId = 'hero';
   let currentIdx = 0;
-
-  const revealedSectionTitles = new Set();
-  function revealSectionTitle(section) {
-    if (reduceMotion || !section || revealedSectionTitles.has(section.id)) return;
-    const title = section.querySelector('.s-title');
-    if (!title) return;
-    revealedSectionTitles.add(section.id);
-    const h = title.getBoundingClientRect().height;
-    if (h > 0) title.style.minHeight = h + 'px';
-    const originalHtml = title.innerHTML;
-    title.innerHTML = '';
-    title.classList.add('tw-shown');
-    typeHTML(title, originalHtml, 55).then(() => {
-      title.style.minHeight = '';
-    });
-  }
 
   function applyIndex(idx) {
     currentIdx = idx;
@@ -1561,14 +1537,12 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
     prevBtn.disabled = idx <= 0;
     nextBtn.disabled = idx >= sections.length - 1;
     if (history.replaceState) history.replaceState(null, '', '#' + s.id);
-    revealSectionTitle(s);
   }
 
   const observer = new IntersectionObserver((entries) => {
     let best = null, bestRatio = 0;
     for (const e of entries) {
       if (e.intersectionRatio > bestRatio) { best = e.target; bestRatio = e.intersectionRatio; }
-      if (e.intersectionRatio > 0.2) e.target.classList.add('in-view');
     }
     if (best && bestRatio > 0.4 && best.id !== currentSectionId) {
       const idx = sections.findIndex(x => x.id === best.id);
@@ -1576,26 +1550,6 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
     }
   }, { root: scroller, threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] });
   sections.forEach(s => observer.observe(s));
-
-  // Dedicated observer for section titles — independent of section size.
-  // The main observer above only fires applyIndex() when a section reaches
-  // intersectionRatio > 0.4, which never happens for very tall sections
-  // (like #archive) where viewport / section-height < 0.4. The title is a
-  // small element, so observing it directly with a low threshold lets the
-  // typewriter reveal fire reliably as soon as the title enters view.
-  if (!reduceMotion) {
-    const titleObserver = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const section = entry.target.closest('section');
-        if (section) revealSectionTitle(section);
-        titleObserver.unobserve(entry.target);
-      }
-    }, { root: scroller, threshold: 0.1 });
-    document
-      .querySelectorAll('section:not(#hero) .s-title')
-      .forEach(t => titleObserver.observe(t));
-  }
 
   // Initial hash routing
   if (location.hash && location.hash.length > 1) {
@@ -1623,7 +1577,6 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
     if (nextIdx !== currentIdx) { e.preventDefault(); goto(nextIdx); }
   });
 
-  sections[0].classList.add('in-view');
 })();
 </script>
 
@@ -1735,22 +1688,9 @@ drwx------  1 lual  staff  <span class="dir">klipper-copilot/</span></div>
   var rz;
   function onResize() { clearTimeout(rz); rz = setTimeout(function () { stop(); build(); start(); }, 200); }
 
-  // Re-randomize the scattered words on scroll (throttled).
-  var sg = 0;
-  function onScroll() {
-    if (reduceMotion || !cells) return;
-    var now = Date.now();
-    if (now - sg < 120) return;
-    sg = now;
-    scatter();
-  }
-
   build();
   start();
   window.addEventListener('resize', onResize, { passive: true });
-  window.addEventListener('scroll', onScroll, { passive: true });
-  var scroller = document.getElementById('scroller');
-  if (scroller) scroller.addEventListener('scroll', onScroll, { passive: true });
   document.addEventListener('visibilitychange', function () { if (document.hidden) { stop(); } else { start(); } });
 })();
 </script>

@@ -96,7 +96,7 @@ a { color: inherit; text-decoration: none; }
   display: block;
   width: 100%;
   height: 100%;
-  opacity: 0.1;
+  opacity: 0.05;
   mix-blend-mode: lighten;
 }
 .bg-halftone {
@@ -106,7 +106,7 @@ a { color: inherit; text-decoration: none; }
   opacity: 0.45;
 }
 .bg-grain {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNjAnIGhlaWdodD0nMTYwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9JzAuOScgbnVtT2N0YXZlcz0nMicgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0nMCAwIDAgMCAxICAwIDAgMCAwIDEgIDAgMCAwIDAgMSAgMCAwIDAgMC4wOCAwJy8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSd1cmwoI24pJy8+PC9zdmc+");
   opacity: 0.45;
   mix-blend-mode: overlay;
 }
@@ -158,7 +158,6 @@ a { color: inherit; text-decoration: none; }
 .crumb-link:hover,
 .crumb-link:focus-visible {
   color: var(--accent);
-  outline: none;
 }
 
 .chrome-links {
@@ -187,7 +186,6 @@ a { color: inherit; text-decoration: none; }
   color: var(--accent);
   border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.05);
-  outline: none;
 }
 
 .locale-toggle {
@@ -380,7 +378,6 @@ a { color: inherit; text-decoration: none; }
 .panel-link:focus-visible {
   color: var(--accent);
   border-color: var(--accent);
-  outline: none;
 }
 
 .footer-links {
@@ -400,7 +397,6 @@ a { color: inherit; text-decoration: none; }
 .footer-links a:hover,
 .footer-links a:focus-visible {
   color: var(--accent);
-  outline: none;
 }
 
 .stamp {
@@ -453,6 +449,8 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 <script type="application/ld+json"><%~ page.jsonLd %></script>
 <script defer data-domain="lucholabs.dev" src="https://plausible.io/js/script.js"></script>
@@ -655,22 +653,9 @@ a { color: inherit; text-decoration: none; }
   var rz;
   function onResize() { clearTimeout(rz); rz = setTimeout(function () { stop(); build(); start(); }, 200); }
 
-  // Re-randomize the scattered words on scroll (throttled).
-  var sg = 0;
-  function onScroll() {
-    if (reduceMotion || !cells) return;
-    var now = Date.now();
-    if (now - sg < 120) return;
-    sg = now;
-    scatter();
-  }
-
   build();
   start();
   window.addEventListener('resize', onResize, { passive: true });
-  window.addEventListener('scroll', onScroll, { passive: true });
-  var scroller = document.getElementById('scroller');
-  if (scroller) scroller.addEventListener('scroll', onScroll, { passive: true });
   document.addEventListener('visibilitychange', function () { if (document.hidden) { stop(); } else { start(); } });
 })();
 </script>

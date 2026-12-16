@@ -91,7 +91,7 @@ a { color: inherit; text-decoration: none; }
   display: block;
   width: 100%;
   height: 100%;
-  opacity: 0.1;
+  opacity: 0.05;
   mix-blend-mode: lighten;
 }
 .bg-halftone {
@@ -101,7 +101,7 @@ a { color: inherit; text-decoration: none; }
   opacity: 0.45;
 }
 .bg-grain {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNjAnIGhlaWdodD0nMTYwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9JzAuOScgbnVtT2N0YXZlcz0nMicgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0nMCAwIDAgMCAxICAwIDAgMCAwIDEgIDAgMCAwIDAgMSAgMCAwIDAgMC4wOCAwJy8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSd1cmwoI24pJy8+PC9zdmc+");
   opacity: 0.45;
   mix-blend-mode: overlay;
 }
@@ -153,7 +153,6 @@ a { color: inherit; text-decoration: none; }
 .crumb-link:hover,
 .crumb-link:focus-visible {
   color: var(--accent);
-  outline: none;
 }
 
 .chrome-links {
@@ -182,7 +181,6 @@ a { color: inherit; text-decoration: none; }
   color: var(--accent);
   border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.05);
-  outline: none;
 }
 
 .locale-toggle {
@@ -375,7 +373,6 @@ a { color: inherit; text-decoration: none; }
 .panel-link:focus-visible {
   color: var(--accent);
   border-color: var(--accent);
-  outline: none;
 }
 
 .footer-links {
@@ -395,7 +392,6 @@ a { color: inherit; text-decoration: none; }
 .footer-links a:hover,
 .footer-links a:focus-visible {
   color: var(--accent);
-  outline: none;
 }
 
 .stamp {
@@ -448,6 +444,8 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -544,7 +542,7 @@ a { color: inherit; text-decoration: none; }
           <h2 class="entry-title" id="haycorte-title">haycorte</h2>
           <p class="entry-subtitle">Urban disruption intelligence for Bogotá utility outages.</p>
                     <p class="entry-quote">Real communication problem; the gap is real. The business shape isn&#39;t.</p>
-                    <p class="entry-copy">WhatsApp-first infrastructure intelligence for utility outages (water/electricity/gas) in Bogotá. Real communication problem; the gap is real. The distribution problem killed it: getting users to install a WhatsApp bot before they need it — not after their water cuts out — requires sustained marketing that wasn&#39;t justified by the project&#39;s scope. Archived as a validated insight, not a failure of execution.</p>
+                    <p class="entry-copy">WhatsApp-first infrastructure intelligence for utility outages (water/electricity/gas) in Bogotá. Real communication problem; the gap is real. The distribution problem killed it: getting users to install a WhatsApp bot before they need it (not after their water cuts out) requires sustained marketing that wasn&#39;t justified by the project&#39;s scope. Archived as a validated insight, not a failure of execution.</p>
                     <p class="entry-copy">Haycorte was a WhatsApp-first service that surfaced real-time water, electricity, and gas outage data for Bogotá neighborhoods by scraping public utility schedules. Built to solve a real communication gap. Killed at the distribution wall: people only wanted the bot after their water cut out, and reaching them before that moment needed marketing spend the project couldn&#39;t justify. The scraper worked; the business didn&#39;t.</p>
                               <ul class="signals">
                         <li>Infrastructure dependence</li>
@@ -563,7 +561,7 @@ a { color: inherit; text-decoration: none; }
           <p class="entry-subtitle">3D-printing AI copilot for Klipper firmware.</p>
                     <p class="entry-quote">Optimizing 3D prints is a small enough niche that maintaining the copilot costs more than the printers it helps.</p>
                     <p class="entry-copy">AI-assisted optimization layer for 3D printing workflows on Klipper-based machines. Killed after discovering that advanced Klipper users had already built strong manual tuning workflows and actively resisted handing them off. The niche was real but the audience&#39;s relationship with that niche made automation feel like a loss of control, not a gain. Archived as a lesson in audience-problem fit.</p>
-                    <p class="entry-copy">Klipper Copilot was an AI-assisted optimization layer for 3D printing workflows on Klipper-based printers, automating calibration suggestions and slicer parameter tuning. Killed after discovering that the target user population — advanced 3D printing enthusiasts — had already developed strong manual workflows and actively resisted automation of the tuning process. It turned out the fiddling was the hobby — automating it removed the part they enjoyed.</p>
+                    <p class="entry-copy">Klipper Copilot was an AI-assisted optimization layer for 3D printing workflows on Klipper-based printers, automating calibration suggestions and slicer parameter tuning. Killed after discovering that the target user population (advanced 3D printing enthusiasts) had already developed strong manual workflows and actively resisted automation of the tuning process. It turned out the fiddling was the hobby: automating it removed the part they enjoyed.</p>
                               <ul class="signals">
                         <li>Niche audience</li>
                         <li>Maintenance overhead</li>
@@ -708,22 +706,9 @@ a { color: inherit; text-decoration: none; }
   var rz;
   function onResize() { clearTimeout(rz); rz = setTimeout(function () { stop(); build(); start(); }, 200); }
 
-  // Re-randomize the scattered words on scroll (throttled).
-  var sg = 0;
-  function onScroll() {
-    if (reduceMotion || !cells) return;
-    var now = Date.now();
-    if (now - sg < 120) return;
-    sg = now;
-    scatter();
-  }
-
   build();
   start();
   window.addEventListener('resize', onResize, { passive: true });
-  window.addEventListener('scroll', onScroll, { passive: true });
-  var scroller = document.getElementById('scroller');
-  if (scroller) scroller.addEventListener('scroll', onScroll, { passive: true });
   document.addEventListener('visibilitychange', function () { if (document.hidden) { stop(); } else { start(); } });
 })();
 </script>

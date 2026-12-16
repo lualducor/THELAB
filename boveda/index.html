@@ -93,7 +93,7 @@ a { color: inherit; text-decoration: none; }
   display: block;
   width: 100%;
   height: 100%;
-  opacity: 0.1;
+  opacity: 0.05;
   mix-blend-mode: lighten;
 }
 .bg-halftone {
@@ -103,7 +103,7 @@ a { color: inherit; text-decoration: none; }
   opacity: 0.45;
 }
 .bg-grain {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNjAnIGhlaWdodD0nMTYwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9JzAuOScgbnVtT2N0YXZlcz0nMicgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0nMCAwIDAgMCAxICAwIDAgMCAwIDEgIDAgMCAwIDAgMSAgMCAwIDAgMC4wOCAwJy8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSd1cmwoI24pJy8+PC9zdmc+");
   opacity: 0.45;
   mix-blend-mode: overlay;
 }
@@ -155,7 +155,6 @@ a { color: inherit; text-decoration: none; }
 .crumb-link:hover,
 .crumb-link:focus-visible {
   color: var(--accent);
-  outline: none;
 }
 
 .chrome-links {
@@ -184,7 +183,6 @@ a { color: inherit; text-decoration: none; }
   color: var(--accent);
   border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.05);
-  outline: none;
 }
 
 .locale-toggle {
@@ -461,7 +459,6 @@ a { color: inherit; text-decoration: none; }
 .panel-link:focus-visible {
   color: var(--accent);
   border-color: var(--accent);
-  outline: none;
 }
 
 .link-list {
@@ -486,7 +483,6 @@ a { color: inherit; text-decoration: none; }
 .footer-links a:hover,
 .footer-links a:focus-visible {
   color: var(--accent);
-  outline: none;
 }
 
 .stamp {
@@ -498,31 +494,6 @@ a { color: inherit; text-decoration: none; }
 }
 .stamp .stamp-sep { margin: 0 12px; opacity: 0.6; }
 #stamp-current { color: var(--accent); }
-
-@supports (animation-timeline: view()) {
-  [data-reveal] {
-    opacity: 0;
-    transform: translateY(12px);
-    animation: reveal-rise 400ms ease-out forwards;
-    animation-timeline: view(block);
-    animation-range: entry 0% entry 30%;
-  }
-}
-
-@keyframes reveal-rise {
-  to { opacity: 1; transform: none; }
-}
-
-html.reveal-fallback [data-reveal]:not(.is-visible) {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 400ms ease-out, transform 400ms ease-out;
-}
-
-html.reveal-fallback [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
 
 @keyframes status-pulse {
   50% { opacity: 0.35; }
@@ -567,8 +538,9 @@ html.reveal-fallback [data-reveal].is-visible {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -622,14 +594,14 @@ html.reveal-fallback [data-reveal].is-visible {
     </section>
 
         <hr class="section-rule" style="border: none; border-top: 1px solid rgba(255,250,238,0.06); margin: 32px 0;">
-    <blockquote class="lab-quote" data-reveal>
+    <blockquote class="lab-quote">
       <p>Software is not a moat anymore. Anyone can build this.</p>
       <cite>— Boveda · THELAB</cite>
     </blockquote>
     
     
         <hr class="section-rule" style="border: none; border-top: 1px solid rgba(255,250,238,0.06); margin: 32px 0;">
-    <div class="lab-vision" data-reveal>
+    <div class="lab-vision">
       <span class="lab-vision-label">VISION</span>
       <p><span class="lab-vision-marker">// </span>decommissioned. cameIAndo took its place.</p>
     </div>
@@ -667,32 +639,6 @@ html.reveal-fallback [data-reveal].is-visible {
     <a href="https://lucholabs.dev/">View CV</a>
   </div>
 </footer>
-
-<script>
-(function () {
-  var reveals = Array.from(document.querySelectorAll('[data-reveal]'));
-  if (!reveals.length) return;
-
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    reveals.forEach(function (element) { element.classList.add('is-visible'); });
-    return;
-  }
-
-  if (window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) return;
-
-  document.documentElement.classList.add('reveal-fallback');
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.1 });
-
-  reveals.forEach(function (element) { observer.observe(element); });
-})();
-</script>
 
 <script>
 /* Animated ASCII background — a faint field of random ASCII glyphs with the
@@ -802,22 +748,9 @@ html.reveal-fallback [data-reveal].is-visible {
   var rz;
   function onResize() { clearTimeout(rz); rz = setTimeout(function () { stop(); build(); start(); }, 200); }
 
-  // Re-randomize the scattered words on scroll (throttled).
-  var sg = 0;
-  function onScroll() {
-    if (reduceMotion || !cells) return;
-    var now = Date.now();
-    if (now - sg < 120) return;
-    sg = now;
-    scatter();
-  }
-
   build();
   start();
   window.addEventListener('resize', onResize, { passive: true });
-  window.addEventListener('scroll', onScroll, { passive: true });
-  var scroller = document.getElementById('scroller');
-  if (scroller) scroller.addEventListener('scroll', onScroll, { passive: true });
   document.addEventListener('visibilitychange', function () { if (document.hidden) { stop(); } else { start(); } });
 })();
 </script>

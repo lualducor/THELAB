@@ -91,7 +91,7 @@ a { color: inherit; text-decoration: none; }
   display: block;
   width: 100%;
   height: 100%;
-  opacity: 0.1;
+  opacity: 0.05;
   mix-blend-mode: lighten;
 }
 .bg-halftone {
@@ -101,7 +101,7 @@ a { color: inherit; text-decoration: none; }
   opacity: 0.45;
 }
 .bg-grain {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNjAnIGhlaWdodD0nMTYwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9JzAuOScgbnVtT2N0YXZlcz0nMicgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0nMCAwIDAgMCAxICAwIDAgMCAwIDEgIDAgMCAwIDAgMSAgMCAwIDAgMC4wOCAwJy8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSd1cmwoI24pJy8+PC9zdmc+");
   opacity: 0.45;
   mix-blend-mode: overlay;
 }
@@ -153,7 +153,6 @@ a { color: inherit; text-decoration: none; }
 .crumb-link:hover,
 .crumb-link:focus-visible {
   color: var(--accent);
-  outline: none;
 }
 
 .chrome-links {
@@ -182,7 +181,6 @@ a { color: inherit; text-decoration: none; }
   color: var(--accent);
   border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.05);
-  outline: none;
 }
 
 .locale-toggle {
@@ -375,7 +373,6 @@ a { color: inherit; text-decoration: none; }
 .panel-link:focus-visible {
   color: var(--accent);
   border-color: var(--accent);
-  outline: none;
 }
 
 .footer-links {
@@ -395,7 +392,6 @@ a { color: inherit; text-decoration: none; }
 .footer-links a:hover,
 .footer-links a:focus-visible {
   color: var(--accent);
-  outline: none;
 }
 
 .stamp {
@@ -448,6 +444,8 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -544,7 +542,7 @@ a { color: inherit; text-decoration: none; }
           <h2 class="entry-title" id="haycorte-title">haycorte</h2>
           <p class="entry-subtitle">Inteligencia sobre interrupciones urbanas para cortes de servicios en Bogotá.</p>
                     <p class="entry-quote">Problema de comunicación real; la brecha existe. La forma de negocio no.</p>
-                    <p class="entry-copy">Inteligencia de infraestructura WhatsApp-first para cortes de servicios (agua/luz/gas) en Bogotá. Problema de comunicación real; la brecha existe. El problema de distribución lo mató: lograr que los usuarios instalen un bot de WhatsApp antes de necesitarlo — no después de quedarse sin agua — exige marketing sostenido que no se justificaba con el alcance del proyecto. Archivado como un hallazgo validado, no como un fallo de ejecución.</p>
+                    <p class="entry-copy">Inteligencia de infraestructura WhatsApp-first para cortes de servicios (agua/luz/gas) en Bogotá. Problema de comunicación real; la brecha existe. El problema de distribución lo mató: lograr que los usuarios instalen un bot de WhatsApp antes de necesitarlo (no después de quedarse sin agua) exige marketing sostenido que no se justificaba con el alcance del proyecto. Archivado como un hallazgo validado, no como un fallo de ejecución.</p>
                     <p class="entry-copy">Haycorte era un servicio WhatsApp-first que mostraba en tiempo real datos de cortes de agua, luz y gas para barrios de Bogotá scrapeando los cronogramas oficiales. Construido para cerrar una brecha de comunicación real. Muerto contra el muro de distribución: la gente solo quería el bot después de quedarse sin agua, y llegarles antes de ese momento exigía un gasto en marketing que el proyecto no justificaba. El scraper funcionaba; el negocio no.</p>
                               <ul class="signals">
                         <li>Dependencia de infraestructura</li>
@@ -563,7 +561,7 @@ a { color: inherit; text-decoration: none; }
           <p class="entry-subtitle">Copilot de IA para impresión 3D sobre firmware Klipper.</p>
                     <p class="entry-quote">Optimizar impresiones 3D es un nicho lo suficientemente pequeño como para que mantener el copilot cueste más que las impresoras a las que ayuda.</p>
                     <p class="entry-copy">Capa de optimización asistida por IA para workflows de impresión 3D sobre máquinas Klipper. Muerto tras descubrir que los usuarios avanzados de Klipper ya tenían workflows manuales de tuning fuertes y se resistían activamente a entregarlos. El nicho era real pero la relación de la audiencia con ese nicho hacía sentir la automatización como una pérdida de control, no como una ganancia. Archivado como lección de encaje audiencia-problema.</p>
-                    <p class="entry-copy">Klipper Copilot era una capa de optimización asistida por IA para workflows de impresión 3D sobre impresoras Klipper, automatizando sugerencias de calibración y ajuste de parámetros del slicer. Muerto tras descubrir que la población objetivo — entusiastas avanzados de la impresión 3D — ya había desarrollado workflows manuales fuertes y se resistía activamente a automatizar el proceso de tuning. El problema existía; la disposición a delegarlo no.</p>
+                    <p class="entry-copy">Klipper Copilot era una capa de optimización asistida por IA para workflows de impresión 3D sobre impresoras Klipper, automatizando sugerencias de calibración y ajuste de parámetros del slicer. Muerto tras descubrir que la población objetivo (entusiastas avanzados de la impresión 3D) ya había desarrollado workflows manuales fuertes y se resistía activamente a automatizar el proceso de tuning. El problema existía; la disposición a delegarlo no.</p>
                               <ul class="signals">
                         <li>Audiencia de nicho</li>
                         <li>Carga de mantenimiento</li>
@@ -708,22 +706,9 @@ a { color: inherit; text-decoration: none; }
   var rz;
   function onResize() { clearTimeout(rz); rz = setTimeout(function () { stop(); build(); start(); }, 200); }
 
-  // Re-randomize the scattered words on scroll (throttled).
-  var sg = 0;
-  function onScroll() {
-    if (reduceMotion || !cells) return;
-    var now = Date.now();
-    if (now - sg < 120) return;
-    sg = now;
-    scatter();
-  }
-
   build();
   start();
   window.addEventListener('resize', onResize, { passive: true });
-  window.addEventListener('scroll', onScroll, { passive: true });
-  var scroller = document.getElementById('scroller');
-  if (scroller) scroller.addEventListener('scroll', onScroll, { passive: true });
   document.addEventListener('visibilitychange', function () { if (document.hidden) { stop(); } else { start(); } });
 })();
 </script>
